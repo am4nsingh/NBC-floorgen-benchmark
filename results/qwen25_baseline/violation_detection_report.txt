@@ -1,0 +1,101 @@
+============================================================================
+NBC FLOOR PLAN BENCHMARK — VIOLATION DETECTION REPORT
+============================================================================
+Run tag     : qwen25_baseline
+Mode        : violation_detection
+Timestamp   : 2026-05-02T21:51:58.611417
+Sample size : 0
+Difficulty  : medium
+Legal plans : 100
+Illegal plans: 100
+Total mutations: 410
+LLMs        : qwen2.5
+Gated rules : SF-COVERAGE, SF-FAR, VL-RATIO
+
+PRIMARY — MUTATION-ONLY SCORING (Route 1 + 2)
+  Rules excluded from scoring: SF-COVERAGE, SF-FAR, VL-RATIO.  These rules fire natively on legal source plans due to missing per-room window area and plot-area metadata in ResPlan, so including them biases FPR upward without reflecting real detection quality.
+
+────────────────────────────────────────────────────────────────────────────
+MUTATION-ONLY METRICS (primary)
+────────────────────────────────────────────────────────────────────────────
+Metric                                   qwen2.5
+────────────────────────────────────────────────────────────────────────────
+Binary Accuracy                          88.50% 
+Precision                                84.07% 
+Recall (TPR)                             95.00% 
+Specificity (TNR)                        82.00% 
+False Positive Rate                      18.00% 
+F1 Score                                 89.20% 
+
+  Confusion matrices:
+    qwen2.5       TP=  95  FP=  18  FN=   5  TN=  82
+
+  Per-mutation:
+  Metric                                 qwen2.5
+  Mutation Detection Rate                18.63% 
+  Total Mutations Injected                  263 
+  Total Mutations Detected                   49 
+  Total False Positives                     752 
+
+  By difficulty:
+    SUBTLE:
+      Binary Recall                        88.24% 
+      Mutation Detection                   10.00% 
+    MEDIUM:
+      Binary Recall                       100.00% 
+      Mutation Detection                   21.43% 
+    OBVIOUS:
+      Binary Recall                        96.97% 
+      Mutation Detection                   23.23% 
+
+  By category (mutation detection rate):
+    room_dimensions                      36.97% 
+    ventilation_light                     0.00% 
+    fire_safety_egress                    8.70% 
+    setbacks_far                          0.00% 
+
+SUPPLEMENTARY — LEGACY SCORING (all rules)
+  Shown for comparison; treats every NBC rule equally including the gated ones. Legal-plan FPR is usually inflated because gated rules fire on ~every legal plan.
+
+────────────────────────────────────────────────────────────────────────────
+LEGACY METRICS (all rules)
+────────────────────────────────────────────────────────────────────────────
+Metric                                   qwen2.5
+────────────────────────────────────────────────────────────────────────────
+Binary Accuracy                          88.50% 
+Precision                                84.07% 
+Recall (TPR)                             95.00% 
+Specificity (TNR)                        82.00% 
+False Positive Rate                      18.00% 
+F1 Score                                 89.20% 
+
+  Confusion matrices:
+    qwen2.5       TP=  95  FP=  18  FN=   5  TN=  82
+
+  Per-mutation:
+  Metric                                 qwen2.5
+  Mutation Detection Rate                20.00% 
+  Total Mutations Injected                  410 
+  Total Mutations Detected                   82 
+  Total False Positives                     758 
+
+  By difficulty:
+    SUBTLE:
+      Binary Recall                        88.24% 
+      Mutation Detection                   14.81% 
+    MEDIUM:
+      Binary Recall                       100.00% 
+      Mutation Detection                   20.90% 
+    OBVIOUS:
+      Binary Recall                        96.97% 
+      Mutation Detection                   24.11% 
+
+  By category (mutation detection rate):
+    room_dimensions                      36.97% 
+    ventilation_light                    11.76% 
+    fire_safety_egress                    8.70% 
+    setbacks_far                         18.52% 
+
+============================================================================
+END OF REPORT
+============================================================================

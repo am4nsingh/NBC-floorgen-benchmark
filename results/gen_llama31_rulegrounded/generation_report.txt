@@ -1,0 +1,23 @@
+==============================================================================
+NBC FLOOR PLAN GENERATION REPORT
+==============================================================================
+Run tag       : gen_llama31_rulegrounded
+Style         : rule_grounded
+Iterative     : False
+Two-stage     : False
+Best-of-N     : 1
+Derive fields : False
+Sample size   : 200  (seed=42)
+LLMs          : llama3.1
+
+Model              Parse    Schema    Compliance     Fully    LLMerr
+--------------------------------------------------------------------
+llama3.1         100.00%   100.00%        92.79%     5.50%         0
+
+Per-category compliance (averaged across specs)
+------------------------------------------------------------------------------
+  llama3.1:
+    room_dimensions          98.62%
+    ventilation_light        81.27%
+    fire_safety_egress      100.00%
+    setbacks_far             70.67%

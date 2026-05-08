@@ -1,0 +1,123 @@
+# ============================================================
+# .gitignore for nbc-floorgen-benchmark
+# Keep code + small docs; exclude data, results, big binaries.
+# ============================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# --- One-off / superseded / smoke-test scripts (excluded by request) ---
+build_balanced_smoke.py
+test_generation_smoketest.py
+preview_mutations.py
+retry_llama_70b.py
+rerun_updated_prompts.py
+rescore_existing.py
+extract_pilot_20.py
+curate_legal_pool.py
+run_ground_truth_only.py
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Virtual envs ---
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Claude / Cowork local ---
+.claude/
+
+# --- Office lock files ---
+~$*
+
+# --- Logs ---
+*.log
+*.out
+
+# --- Big binary / data outputs (excluded by request) ---
+# Keeping `results/` and `datasets/` IN the repo so the benchmark
+# is reproducible. Excluding only the truly oversized folders.
+outdated results/
+resplan/
+nbc_benchmark/results/
+nbc_benchmark/data/
+paper_artifacts/
+twitter_thread_images/
+
+# --- Compiled docs / generated artifacts ---
+*.docx
+*.pdf
+*.pptx
+
+# Keep a couple of small examples? (commented out by default)
+# !README_FIGURE.png
+
+# --- Generated HTML reports ---
+generation_benchmark_report.html
+
+# --- Pickles, archives, model dumps ---
+*.pkl
+*.pickle
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# --- LaTeX build artifacts ---
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.out
+latex/acl.zip
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*.ipynb
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.git.backup/

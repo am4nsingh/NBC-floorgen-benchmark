@@ -1,0 +1,23 @@
+==============================================================================
+NBC FLOOR PLAN GENERATION REPORT
+==============================================================================
+Run tag       : qwen25_gen_rg_200
+Style         : rule_grounded
+Iterative     : False
+Two-stage     : False
+Best-of-N     : 1
+Derive fields : False
+Sample size   : 200  (seed=42)
+LLMs          : qwen2.5
+
+Model              Parse    Schema    Compliance     Fully    LLMerr
+--------------------------------------------------------------------
+qwen2.5          100.00%   100.00%        94.53%    33.50%         0
+
+Per-category compliance (averaged across specs)
+------------------------------------------------------------------------------
+  qwen2.5:
+    room_dimensions          99.42%
+    ventilation_light        78.05%
+    fire_safety_egress      100.00%
+    setbacks_far             94.33%

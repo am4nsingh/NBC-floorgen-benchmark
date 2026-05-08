@@ -1,0 +1,2 @@
+model,n_specs,parse_success_rate,schema_valid_rate,avg_compliance_rate,fully_compliant_rate,llm_errors
+qwen2.5,200,1.0,1.0,0.9453,0.335,0

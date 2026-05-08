@@ -1,0 +1,5192 @@
+[
+  {
+    "original_plan_id": 4803,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 9,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.14,
+        "mutated_value": 0.3,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.14 to 0.3 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 0.97,
+        "mutated_value": 0.48,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.97 to 0.48 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 0.99,
+        "mutated_value": 0.47,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.99 to 0.47 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_3",
+        "original_value": 0.96,
+        "mutated_value": 0.42,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.96 to 0.42 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_1",
+        "original_value": 21.0,
+        "mutated_value": 4.26,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 21.0 to 4.26 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_1",
+        "original_value": 3.83,
+        "mutated_value": 0.64,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.83 to 0.64 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 3.16,
+        "mutated_value": 0.6,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.16 to 0.6 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.9256,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 92.56% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.9256,
+        "mutated_value": 3.6767,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.9256 to 3.6767 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 885,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5771,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 8797,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 2881,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.3194,
+        "mutated_value": 0.7714,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 31.94% to 77.14% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.3194,
+        "mutated_value": 2.7138,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.3194 to 2.7138 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 4,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 4 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 9833,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 4244,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 12528,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 6881,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7709,
+        "mutated_value": 0.8469,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 77.09% to 84.69% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7709,
+        "mutated_value": 2.5886,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7709 to 2.5886 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_0",
+        "original_value": 0.0,
+        "mutated_value": 0.0702,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0000 to 0.0702 (window area: 0.0 \u2192 1.101 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "kitchen_0",
+        "original_value": 0.0231,
+        "mutated_value": 0.0864,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0231 to 0.0864 (window area: 0.219 \u2192 0.819 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 2,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 2 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 16735,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 3.74,
+        "mutated_value": 1.99,
+        "threshold": 2.1,
+        "description": "[REPAIR] Narrowed bedroom width from 3.74 to 1.99 m (effective minimum: 2.1 m, relaxed for non-largest bedroom)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_0",
+        "original_value": 3.64,
+        "mutated_value": 1.4,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 3.64 to 1.4 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8494,
+        "mutated_value": 0.8046,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 84.94% to 80.46% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8494,
+        "mutated_value": 2.531,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8494 to 2.5310 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 12821,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 2,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_1",
+        "original_value": 4.07,
+        "mutated_value": 1.18,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 4.07 to 1.18 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_2",
+        "original_value": 1.54,
+        "mutated_value": 0.44,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.54 to 0.44 m (minimum: 1.0 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 428,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 3799,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 3142,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 3057,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 7541,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "living_0",
+        "original_value": 39.41,
+        "mutated_value": 5.65,
+        "threshold": 9.5,
+        "description": "Shrunk living area from 39.41 to 5.65 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_2",
+        "original_value": 4.44,
+        "mutated_value": 1.57,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 4.44 to 1.57 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 9,
+        "mutated_value": 3,
+        "threshold": 4,
+        "description": "Removed 6 window(s): now 3 windows for 4 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 2949,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 13714,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 4,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 4 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8541,
+        "mutated_value": 0.9469,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 85.41% to 94.69% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8541,
+        "mutated_value": 3.3001,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8541 to 3.3001 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 4410,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 7200,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 1840,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 9662,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 8,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8264,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 82.64% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8264,
+        "mutated_value": 4.7494,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8264 to 4.7494 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 3.76,
+        "mutated_value": 0.29,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.76 to 0.29 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "living_0",
+        "original_value": 5.0,
+        "mutated_value": 0.92,
+        "threshold": 2.4,
+        "description": "Narrowed living width from 5.0 to 0.92 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.23,
+        "mutated_value": 0.37,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.23 to 0.37 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.0,
+        "mutated_value": 0.32,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.0 to 0.32 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_4",
+        "original_value": 1.04,
+        "mutated_value": 0.38,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.04 to 0.38 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 1.02,
+        "mutated_value": 0.37,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.02 to 0.37 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 14938,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 5.77,
+        "mutated_value": 1.09,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 5.77 to 1.09 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_1",
+        "original_value": 8.37,
+        "mutated_value": 0.38,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 8.37 to 0.38 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.14])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 16901,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 9931,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 6,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.17,
+        "mutated_value": 0.4,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.17 to 0.4 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.01,
+        "mutated_value": 0.28,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.01 to 0.28 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 1.0,
+        "mutated_value": 0.41,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.0 to 0.41 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_5",
+        "original_value": 0.92,
+        "mutated_value": 0.46,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.92 to 0.46 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "living_0",
+        "original_value": 0.0099,
+        "mutated_value": 0.0132,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0099 to 0.0132 (window area: 0.395 \u2192 0.525 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_0",
+        "original_value": 0.0122,
+        "mutated_value": 0.0,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0122 to 0.0000 (window area: 0.237 \u2192 0.0 m\u00b2; minimum ratio: 0.10)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 9168,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5612,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 14,
+        "mutated_value": 6,
+        "threshold": 7,
+        "description": "Removed 8 window(s): now 6 windows for 7 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 4625,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 2,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 7,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 6 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 13062,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.22,
+        "mutated_value": 0.72,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.22 to 0.72 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 0.98,
+        "mutated_value": 0.74,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.98 to 0.74 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 0.98,
+        "mutated_value": 0.71,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.98 to 0.71 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 1.04,
+        "mutated_value": 0.74,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.04 to 0.74 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 9623,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 9,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 8 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 744,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 11725,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.6829,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 68.29% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.6829,
+        "mutated_value": 3.8975,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.6829 to 3.8975 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 6,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 5 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 893,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 1754,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 6,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_2",
+        "original_value": 18.14,
+        "mutated_value": 4.21,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 18.14 to 4.21 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "living_0",
+        "original_value": 63.05,
+        "mutated_value": 1.88,
+        "threshold": 9.5,
+        "description": "Shrunk living area from 63.05 to 1.88 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.17,
+        "mutated_value": 0.48,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.17 to 0.48 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_8",
+        "original_value": 0.84,
+        "mutated_value": 0.36,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.84 to 0.36 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_7",
+        "original_value": 0.93,
+        "mutated_value": 0.43,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.93 to 0.43 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_6",
+        "original_value": 0.93,
+        "mutated_value": 0.33,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.93 to 0.33 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 178,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 15919,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "kitchen_0",
+        "original_value": 8.42,
+        "mutated_value": 3.19,
+        "threshold": 5.0,
+        "description": "Shrunk kitchen area from 8.42 to 3.19 m\u00b2 (minimum: 5.0 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "kitchen_0",
+        "original_value": 2.77,
+        "mutated_value": 0.96,
+        "threshold": 1.8,
+        "description": "Narrowed kitchen width from 2.77 to 0.96 m (minimum: 1.8 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_0",
+        "original_value": 2.32,
+        "mutated_value": 0.68,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 2.32 to 0.68 m (minimum: 1.0 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 16542,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.21])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 799,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 7998,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 8293,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "living_0",
+        "original_value": 0.0047,
+        "mutated_value": 0.0444,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0047 to 0.0444 (window area: 0.116 \u2192 1.103 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_1",
+        "original_value": 0.015,
+        "mutated_value": 0.0457,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0150 to 0.0457 (window area: 0.217 \u2192 0.661 m\u00b2; minimum ratio: 0.10)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 11619,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 172965,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5702,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 11816,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 13550,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 6,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.41,
+        "mutated_value": 0.55,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.41 to 0.55 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 1.29,
+        "mutated_value": 0.6,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.29 to 0.6 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_6",
+        "original_value": 1.12,
+        "mutated_value": 0.62,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.12 to 0.62 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_5",
+        "original_value": 1.15,
+        "mutated_value": 0.58,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.15 to 0.58 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8643,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 86.43% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8643,
+        "mutated_value": 3.4805,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8643 to 3.4805 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 10681,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 12080,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 8,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "kitchen_0",
+        "original_value": 0.0149,
+        "mutated_value": 0.0522,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0149 to 0.0522 (window area: 0.347 \u2192 1.212 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_1",
+        "original_value": 0.0345,
+        "mutated_value": 0.039,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0345 to 0.0390 (window area: 1.189 \u2192 1.346 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7594,
+        "mutated_value": 0.9576,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 75.94% to 95.76% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7594,
+        "mutated_value": 3.1936,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7594 to 3.1936 (maximum: 2.5)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.6,
+        "mutated_value": 0.55,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.6 to 0.55 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_3",
+        "original_value": 1.27,
+        "mutated_value": 0.67,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.27 to 0.67 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_4",
+        "original_value": 1.25,
+        "mutated_value": 0.6,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.25 to 0.6 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.32,
+        "mutated_value": 0.64,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.32 to 0.64 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 5999,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.2,
+        "mutated_value": 0.56,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.2 to 0.56 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_6",
+        "original_value": 1.08,
+        "mutated_value": 0.63,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.08 to 0.63 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.08,
+        "mutated_value": 0.55,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.08 to 0.55 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 1.17,
+        "mutated_value": 0.53,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.17 to 0.53 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 6,
+        "mutated_value": 3,
+        "threshold": 4,
+        "description": "Removed 3 window(s): now 3 windows for 4 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 10252,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.16,
+        "mutated_value": 0.55,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.16 to 0.55 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_6",
+        "original_value": 1.09,
+        "mutated_value": 0.56,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.09 to 0.56 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 0.74,
+        "mutated_value": 0.5,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.74 to 0.5 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 0.93,
+        "mutated_value": 0.65,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.93 to 0.65 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 16752,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 10477,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 10826,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_0",
+        "original_value": 0.0103,
+        "mutated_value": 0.0731,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0103 to 0.0731 (window area: 0.124 \u2192 0.876 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "living_0",
+        "original_value": 0.0033,
+        "mutated_value": 0.0738,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0033 to 0.0738 (window area: 0.126 \u2192 2.836 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.11])"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.924,
+        "mutated_value": 0.818,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 92.40% to 81.80% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.924,
+        "mutated_value": 2.7257,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.9240 to 2.7257 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 13286,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 12809,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.55,
+        "mutated_value": 0.45,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.55 to 0.45 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 1.36,
+        "mutated_value": 0.44,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.36 to 0.44 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 0.97,
+        "mutated_value": 0.28,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.97 to 0.28 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.25,
+        "mutated_value": 0.45,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.25 to 0.45 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 2,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 2 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 11114,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 10202,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 12715,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 701949,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 8533,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 403507,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 12323,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7443,
+        "mutated_value": 0.832,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 74.43% to 83.20% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7443,
+        "mutated_value": 2.6338,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7443 to 2.6338 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "kitchen_0",
+        "original_value": 9.75,
+        "mutated_value": 4.21,
+        "threshold": 5.0,
+        "description": "Shrunk kitchen area from 9.75 to 4.21 m\u00b2 (minimum: 5.0 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_1",
+        "original_value": 4.39,
+        "mutated_value": 1.33,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 4.39 to 1.33 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.52])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 116547,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_1",
+        "original_value": 0.0,
+        "mutated_value": 0.0209,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0000 to 0.0209 (window area: 0.0 \u2192 0.414 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "kitchen_0",
+        "original_value": 0.0111,
+        "mutated_value": 0.0274,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0111 to 0.0274 (window area: 0.105 \u2192 0.26 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "kitchen_0",
+        "original_value": 9.48,
+        "mutated_value": 1.63,
+        "threshold": 5.0,
+        "description": "Shrunk kitchen area from 9.48 to 1.63 m\u00b2 (minimum: 5.0 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "kitchen_0",
+        "original_value": 2.67,
+        "mutated_value": 0.59,
+        "threshold": 1.8,
+        "description": "Narrowed kitchen width from 2.67 to 0.59 m (minimum: 1.8 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_1",
+        "original_value": 19.81,
+        "mutated_value": 4.13,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 19.81 to 4.13 m\u00b2 (minimum: 9.5 m\u00b2)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 1546,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 207,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5944,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5843,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.66,
+        "mutated_value": 0.76,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.66 to 0.76 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 1.36,
+        "mutated_value": 0.75,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.36 to 0.75 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 1.46,
+        "mutated_value": 0.79,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.46 to 0.79 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.32,
+        "mutated_value": 0.71,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.32 to 0.71 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 15710,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 14912,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 10003,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 2073,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5744,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "living_0",
+        "original_value": 5.46,
+        "mutated_value": 0.62,
+        "threshold": 2.4,
+        "description": "Narrowed living width from 5.46 to 0.62 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_0",
+        "original_value": 20.52,
+        "mutated_value": 3.52,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 20.52 to 3.52 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8695,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 86.95% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8695,
+        "mutated_value": 3.7608,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8695 to 3.7608 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 7,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 6 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 1791,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 11318,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 2,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_0",
+        "original_value": 1.36,
+        "mutated_value": 0.67,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.36 to 0.67 m (minimum: 1.0 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "kitchen_0",
+        "original_value": 5.75,
+        "mutated_value": 3.46,
+        "threshold": 5.0,
+        "description": "Shrunk kitchen area from 5.75 to 3.46 m\u00b2 (minimum: 5.0 m\u00b2)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 9296,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 4,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 4 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.3665,
+        "mutated_value": 0.7653,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 36.65% to 76.53% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.3665,
+        "mutated_value": 2.7453,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.3665 to 2.7453 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 5592,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 2,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_1",
+        "original_value": 19.32,
+        "mutated_value": 7.22,
+        "threshold": 7.5,
+        "description": "[REPAIR] Shrunk bedroom area from 19.32 to 7.22 m\u00b2 (effective minimum: 7.5 m\u00b2, relaxed for non-largest bedroom)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 3.96,
+        "mutated_value": 2.07,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.96 to 2.07 m (minimum: 2.4 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 11578,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 1707,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 4,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 4 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8411,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 84.11% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8411,
+        "mutated_value": 4.7849,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8411 to 4.7849 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 1103,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.09])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 7393,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 16529,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 13128,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 10257,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 171,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 8114,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 706,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 355,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 170,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 8384,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 7,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8001,
+        "mutated_value": 0.8942,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 80.01% to 89.42% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8001,
+        "mutated_value": 3.3252,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8001 to 3.3252 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 5,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 4 window(s): now 1 windows for 2 bathrooms"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_1",
+        "original_value": 4.61,
+        "mutated_value": 0.77,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 4.61 to 0.77 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_1",
+        "original_value": 1.56,
+        "mutated_value": 0.75,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.56 to 0.75 m (minimum: 1.0 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "living_0",
+        "original_value": 48.57,
+        "mutated_value": 4.89,
+        "threshold": 9.5,
+        "description": "Shrunk living area from 48.57 to 4.89 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "living_0",
+        "original_value": 9.58,
+        "mutated_value": 1.2,
+        "threshold": 2.4,
+        "description": "Narrowed living width from 9.58 to 1.2 m (minimum: 2.4 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 14893,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 12145,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 565,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 9545,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 7796,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 6,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7894,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 78.94% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7894,
+        "mutated_value": 3.0297,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7894 to 3.0297 (maximum: 2.5)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.21,
+        "mutated_value": 0.53,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.21 to 0.53 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_3",
+        "original_value": 1.02,
+        "mutated_value": 0.61,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.02 to 0.61 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.06,
+        "mutated_value": 0.66,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.06 to 0.66 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 1.11,
+        "mutated_value": 0.66,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.11 to 0.66 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 8741,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 7,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 6 window(s): now 1 windows for 2 bathrooms"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 4,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 4 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8288,
+        "mutated_value": 0.8275,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 82.88% to 82.75% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8288,
+        "mutated_value": 2.8396,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8288 to 2.8396 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 14671,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 15769,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8376,
+        "mutated_value": 0.8668,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 83.76% to 86.68% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8376,
+        "mutated_value": 3.4658,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8376 to 3.4658 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 3,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 2 window(s): now 1 windows for 2 bathrooms"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.17])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 1682,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.22])"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_0",
+        "original_value": 0.0124,
+        "mutated_value": 0.0123,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0124 to 0.0123 (window area: 0.258 \u2192 0.256 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_1",
+        "original_value": 0.0057,
+        "mutated_value": 0.0171,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0057 to 0.0171 (window area: 0.14 \u2192 0.421 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 4,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 4 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 14337,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 6,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.25])"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8531,
+        "mutated_value": 0.774,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 85.31% to 77.40% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8531,
+        "mutated_value": 2.7412,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8531 to 2.7412 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_1",
+        "original_value": 17.47,
+        "mutated_value": 6.69,
+        "threshold": 7.5,
+        "description": "[REPAIR] Shrunk bedroom area from 17.47 to 6.69 m\u00b2 (effective minimum: 7.5 m\u00b2, relaxed for non-largest bedroom)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_1",
+        "original_value": 4.12,
+        "mutated_value": 2.07,
+        "threshold": 2.1,
+        "description": "[REPAIR] Narrowed bedroom width from 4.12 to 2.07 m (effective minimum: 2.1 m, relaxed for non-largest bedroom)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_0",
+        "original_value": 1.57,
+        "mutated_value": 0.85,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.57 to 0.85 m (minimum: 1.0 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 14629,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 3331,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 6,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 5 window(s): now 1 windows for 2 bathrooms"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8375,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 83.75% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8375,
+        "mutated_value": 4.6638,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8375 to 4.6638 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 13358,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 6,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.9282,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 92.82% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.9282,
+        "mutated_value": 3.3827,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.9282 to 3.3827 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_0",
+        "original_value": 15.06,
+        "mutated_value": 6.64,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 15.06 to 6.64 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 3.61,
+        "mutated_value": 1.32,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.61 to 1.32 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_2",
+        "original_value": 16.96,
+        "mutated_value": 4.88,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 16.96 to 4.88 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_2",
+        "original_value": 3.76,
+        "mutated_value": 1.91,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.76 to 1.91 m (minimum: 2.4 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 3930,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 7,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 6 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 5206,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 4750,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 12097,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_1",
+        "original_value": 0.007,
+        "mutated_value": 0.0262,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0070 to 0.0262 (window area: 0.099 \u2192 0.373 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "living_0",
+        "original_value": 0.0033,
+        "mutated_value": 0.0263,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0033 to 0.0263 (window area: 0.115 \u2192 0.92 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.19])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 11680,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 6960,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.12,
+        "mutated_value": 0.28,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.12 to 0.28 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 0.97,
+        "mutated_value": 0.42,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.97 to 0.42 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 0.9,
+        "mutated_value": 0.41,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.9 to 0.41 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_3",
+        "original_value": 0.99,
+        "mutated_value": 0.38,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.99 to 0.38 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 5,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 4 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 11743,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.18,
+        "mutated_value": 0.37,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.18 to 0.37 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 0.92,
+        "mutated_value": 0.32,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.92 to 0.32 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_4",
+        "original_value": 1.05,
+        "mutated_value": 0.33,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.05 to 0.33 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.05,
+        "mutated_value": 0.28,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.05 to 0.28 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 177,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 8,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "kitchen_0",
+        "original_value": 0.0096,
+        "mutated_value": 0.0848,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0096 to 0.0848 (window area: 0.08 \u2192 0.706 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_0",
+        "original_value": 0.0,
+        "mutated_value": 0.072,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0000 to 0.0720 (window area: 0.0 \u2192 1.444 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.796,
+        "mutated_value": 0.7903,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 79.60% to 79.03% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.796,
+        "mutated_value": 2.6344,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7960 to 2.6344 (maximum: 2.5)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 0.91,
+        "mutated_value": 0.69,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 0.91 to 0.69 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 0.94,
+        "mutated_value": 0.69,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.94 to 0.69 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 0.94,
+        "mutated_value": 0.77,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.94 to 0.77 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_6",
+        "original_value": 0.94,
+        "mutated_value": 0.78,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.94 to 0.78 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 14456,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.14,
+        "mutated_value": 0.65,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.14 to 0.65 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 0.96,
+        "mutated_value": 0.63,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.96 to 0.63 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 0.98,
+        "mutated_value": 0.63,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.98 to 0.63 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_6",
+        "original_value": 0.89,
+        "mutated_value": 0.56,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.89 to 0.56 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 296,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8262,
+        "mutated_value": 0.8766,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 82.62% to 87.66% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8262,
+        "mutated_value": 3.2734,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8262 to 3.2734 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 7,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 6 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 1399,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 11378,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 5,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 5 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7385,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 73.85% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7385,
+        "mutated_value": 4.7612,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7385 to 4.7612 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 12,
+        "mutated_value": 6,
+        "threshold": 7,
+        "description": "Removed 6 window(s): now 6 windows for 7 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 11980,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8369,
+        "mutated_value": 0.8524,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 83.69% to 85.24% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8369,
+        "mutated_value": 2.7512,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8369 to 2.7512 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 16214,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5438,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 6,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 0.96,
+        "mutated_value": 0.4,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 0.96 to 0.4 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 0.97,
+        "mutated_value": 0.41,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.97 to 0.41 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_3",
+        "original_value": 1.0,
+        "mutated_value": 0.45,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.0 to 0.45 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.0,
+        "mutated_value": 0.43,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.0 to 0.43 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7414,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 74.14% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7414,
+        "mutated_value": 4.3853,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7414 to 4.3853 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 13313,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 6885,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 4,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 4 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_1",
+        "original_value": 0.0111,
+        "mutated_value": 0.0374,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0111 to 0.0374 (window area: 0.226 \u2192 0.762 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_2",
+        "original_value": 0.025,
+        "mutated_value": 0.0329,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0250 to 0.0329 (window area: 0.513 \u2192 0.674 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7931,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 79.31% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7931,
+        "mutated_value": 3.4151,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7931 to 3.4151 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 12995,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8501,
+        "mutated_value": 0.8661,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 85.01% to 86.61% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8501,
+        "mutated_value": 3.0098,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8501 to 3.0098 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "kitchen_0",
+        "original_value": 0.0128,
+        "mutated_value": 0.0333,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0128 to 0.0333 (window area: 0.081 \u2192 0.21 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_2",
+        "original_value": 0.0105,
+        "mutated_value": 0.0386,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0105 to 0.0386 (window area: 0.172 \u2192 0.633 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 4,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 4 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 11163,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 11683,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7273,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 72.73% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7273,
+        "mutated_value": 3.4417,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7273 to 3.4417 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 11,
+        "mutated_value": 3,
+        "threshold": 4,
+        "description": "Removed 8 window(s): now 3 windows for 4 bathrooms"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.46])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 3723,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 8789,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 16972,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 9,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.14,
+        "mutated_value": 0.34,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.14 to 0.34 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_5",
+        "original_value": 0.91,
+        "mutated_value": 0.48,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.91 to 0.48 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 0.88,
+        "mutated_value": 0.49,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.88 to 0.49 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_3",
+        "original_value": 0.91,
+        "mutated_value": 0.47,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.91 to 0.47 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7955,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 79.55% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7955,
+        "mutated_value": 3.699,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7955 to 3.6990 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "kitchen_0",
+        "original_value": 9.26,
+        "mutated_value": 2.02,
+        "threshold": 5.0,
+        "description": "Shrunk kitchen area from 9.26 to 2.02 m\u00b2 (minimum: 5.0 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_1",
+        "original_value": 20.47,
+        "mutated_value": 2.44,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 20.47 to 2.44 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_1",
+        "original_value": 4.2,
+        "mutated_value": 0.38,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 4.2 to 0.38 m (minimum: 2.4 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 11730,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8085,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 80.85% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8085,
+        "mutated_value": 3.1566,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8085 to 3.1566 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_1",
+        "original_value": 0.0,
+        "mutated_value": 0.0582,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0000 to 0.0582 (window area: 0.0 \u2192 1.148 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "kitchen_0",
+        "original_value": 0.0189,
+        "mutated_value": 0.043,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0189 to 0.0430 (window area: 0.188 \u2192 0.429 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 4427,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 16504,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 4,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 4 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_0",
+        "original_value": 0.0167,
+        "mutated_value": 0.0443,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0167 to 0.0443 (window area: 0.287 \u2192 0.761 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "kitchen_0",
+        "original_value": 0.0332,
+        "mutated_value": 0.0436,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0332 to 0.0436 (window area: 0.248 \u2192 0.326 m\u00b2; minimum ratio: 0.10)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 534303,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5717,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 4529,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5172,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_1",
+        "original_value": 4.17,
+        "mutated_value": 1.25,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 4.17 to 1.25 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_1",
+        "original_value": 5.68,
+        "mutated_value": 0.95,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 5.68 to 0.95 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_1",
+        "original_value": 2.15,
+        "mutated_value": 0.66,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 2.15 to 0.66 m (minimum: 1.0 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 7301,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 7,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 5,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 4 window(s): now 1 windows for 2 bathrooms"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.848,
+        "mutated_value": 0.8136,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 84.80% to 81.36% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.848,
+        "mutated_value": 2.6333,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8480 to 2.6333 (maximum: 2.5)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.16,
+        "mutated_value": 0.7,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.16 to 0.7 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 0.94,
+        "mutated_value": 0.77,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.94 to 0.77 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 1.0,
+        "mutated_value": 0.74,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.0 to 0.74 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.02,
+        "mutated_value": 0.73,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.02 to 0.73 m (minimum: 0.9 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 5032,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 15441,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 6,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 5 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 11684,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_0",
+        "original_value": 5.29,
+        "mutated_value": 1.27,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 5.29 to 1.27 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 4.59,
+        "mutated_value": 2.02,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 4.59 to 2.02 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7308,
+        "mutated_value": 0.7929,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 73.08% to 79.29% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7308,
+        "mutated_value": 2.8329,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7308 to 2.8329 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 4,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 3 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 213,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 7,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8392,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 83.92% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8392,
+        "mutated_value": 3.7475,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8392 to 3.7475 (maximum: 2.5)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.08,
+        "mutated_value": 0.29,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.08 to 0.29 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 1.04,
+        "mutated_value": 0.42,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.04 to 0.42 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_4",
+        "original_value": 1.08,
+        "mutated_value": 0.34,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.08 to 0.34 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 0.9,
+        "mutated_value": 0.29,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.9 to 0.29 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 344,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5765,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7708,
+        "mutated_value": 0.9064,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 77.08% to 90.64% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7708,
+        "mutated_value": 3.0108,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7708 to 3.0108 (maximum: 2.5)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.32])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 11870,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 4990,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 6,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.41,
+        "mutated_value": 0.71,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.41 to 0.71 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_3",
+        "original_value": 1.2,
+        "mutated_value": 0.8,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.2 to 0.8 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.26,
+        "mutated_value": 0.69,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.26 to 0.69 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 1.29,
+        "mutated_value": 0.8,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.29 to 0.8 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 7,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 6 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 12201,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.07])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 5676,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "kitchen_0",
+        "original_value": 13.22,
+        "mutated_value": 3.6,
+        "threshold": 5.0,
+        "description": "Shrunk kitchen area from 13.22 to 3.6 m\u00b2 (minimum: 5.0 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "kitchen_0",
+        "original_value": 2.83,
+        "mutated_value": 1.08,
+        "threshold": 1.8,
+        "description": "Narrowed kitchen width from 2.83 to 1.08 m (minimum: 1.8 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "living_0",
+        "original_value": 28.95,
+        "mutated_value": 5.75,
+        "threshold": 9.5,
+        "description": "Shrunk living area from 28.95 to 5.75 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 3,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 2 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 993,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 3797,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7564,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 75.64% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7564,
+        "mutated_value": 3.9649,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7564 to 3.9649 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 3.9,
+        "mutated_value": 0.62,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.9 to 0.62 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_1",
+        "original_value": 5.37,
+        "mutated_value": 0.61,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 5.37 to 0.61 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_1",
+        "original_value": 1.99,
+        "mutated_value": 0.36,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.99 to 0.36 m (minimum: 1.0 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 12593,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 7228,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 5,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 4 window(s): now 1 windows for 2 bathrooms"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_0",
+        "original_value": 1.63,
+        "mutated_value": 0.41,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.63 to 0.41 m (minimum: 1.0 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_1",
+        "original_value": 4.65,
+        "mutated_value": 0.73,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 4.65 to 0.73 m\u00b2 (minimum: 1.5 m\u00b2)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 806,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8353,
+        "mutated_value": 0.8055,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 83.53% to 80.55% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8353,
+        "mutated_value": 2.6307,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8353 to 2.6307 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 7,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 6 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 9607,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "living_0",
+        "original_value": 36.08,
+        "mutated_value": 4.46,
+        "threshold": 9.5,
+        "description": "Shrunk living area from 36.08 to 4.46 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_0",
+        "original_value": 16.83,
+        "mutated_value": 2.67,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 16.83 to 2.67 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_1",
+        "original_value": 0.0,
+        "mutated_value": 0.0036,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0000 to 0.0036 (window area: 0.0 \u2192 0.074 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_0",
+        "original_value": 0.0075,
+        "mutated_value": 0.0212,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0075 to 0.0212 (window area: 0.126 \u2192 0.357 m\u00b2; minimum ratio: 0.10)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 4665,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 2131,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 15397,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_0",
+        "original_value": 0.0069,
+        "mutated_value": 0.0849,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0069 to 0.0849 (window area: 0.166 \u2192 2.033 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "kitchen_0",
+        "original_value": 0.0128,
+        "mutated_value": 0.0831,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0128 to 0.0831 (window area: 0.107 \u2192 0.696 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.27])"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.9026,
+        "mutated_value": 0.7621,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 90.26% to 76.21% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.9026,
+        "mutated_value": 2.6525,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.9026 to 2.6525 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 2818,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8554,
+        "mutated_value": 0.8358,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 85.54% to 83.58% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8554,
+        "mutated_value": 2.6917,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8554 to 2.6917 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 4879,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 9,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_1",
+        "original_value": 3.8,
+        "mutated_value": 1.47,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 3.8 to 1.47 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_1",
+        "original_value": 1.93,
+        "mutated_value": 0.88,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.93 to 0.88 m (minimum: 1.0 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_0",
+        "original_value": 3.4,
+        "mutated_value": 1.21,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 3.4 to 1.21 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_0",
+        "original_value": 1.88,
+        "mutated_value": 0.85,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.88 to 0.85 m (minimum: 1.0 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.54,
+        "mutated_value": 0.75,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.54 to 0.75 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 1.25,
+        "mutated_value": 0.76,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.25 to 0.76 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_2",
+        "original_value": 1.31,
+        "mutated_value": 0.7,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.31 to 0.7 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 1.2,
+        "mutated_value": 0.69,
+        "threshold": 0.9,
+        "description": "Narrowed door from 1.2 to 0.69 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 7,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 6 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 7300,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 4373,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 2,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_1",
+        "original_value": 3.06,
+        "mutated_value": 1.3,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 3.06 to 1.3 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_0",
+        "original_value": 2.29,
+        "mutated_value": 1.47,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 2.29 to 1.47 m\u00b2 (minimum: 1.5 m\u00b2)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 14350,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 2,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 2 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.2])"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7584,
+        "mutated_value": 0.9136,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 75.84% to 91.36% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7584,
+        "mutated_value": 3.4408,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7584 to 3.4408 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 12478,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 9196,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 1202,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.16])"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.832,
+        "mutated_value": 0.8545,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 83.20% to 85.45% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.832,
+        "mutated_value": 2.8007,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8320 to 2.8007 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_2",
+        "original_value": 0.0,
+        "mutated_value": 0.0763,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0000 to 0.0763 (window area: 0.0 \u2192 1.26 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "living_0",
+        "original_value": 0.0073,
+        "mutated_value": 0.0794,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0073 to 0.0794 (window area: 0.352 \u2192 3.818 m\u00b2; minimum ratio: 0.10)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 12560,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 5,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 5 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 916,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 16314,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 8,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.13,
+        "mutated_value": 0.71,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.13 to 0.71 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_3",
+        "original_value": 0.96,
+        "mutated_value": 0.7,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.96 to 0.7 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_0",
+        "original_value": 0.97,
+        "mutated_value": 0.69,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.97 to 0.69 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_1",
+        "original_value": 0.97,
+        "mutated_value": 0.76,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.97 to 0.76 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_0",
+        "original_value": 12.71,
+        "mutated_value": 8.95,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 12.71 to 8.95 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "living_0",
+        "original_value": 23.39,
+        "mutated_value": 8.28,
+        "threshold": 9.5,
+        "description": "Shrunk living area from 23.39 to 8.28 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7976,
+        "mutated_value": 0.7933,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 79.76% to 79.33% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7976,
+        "mutated_value": 2.6545,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7976 to 2.6545 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 3318,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 8,
+        "mutated_value": 3,
+        "threshold": 4,
+        "description": "Removed 5 window(s): now 3 windows for 4 bathrooms"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 4,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 4 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8709,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 87.09% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8709,
+        "mutated_value": 3.4495,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8709 to 3.4495 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 359295,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.17])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 5237,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 13455,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 8,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 7 window(s): now 1 windows for 2 bathrooms"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_0",
+        "original_value": 15.55,
+        "mutated_value": 6.97,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 15.55 to 6.97 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "living_0",
+        "original_value": 7.13,
+        "mutated_value": 1.46,
+        "threshold": 2.4,
+        "description": "Narrowed living width from 7.13 to 1.46 m (minimum: 2.4 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 9976,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 9017,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 2,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 2 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-STAIRWIDTH",
+        "target": "stair_0",
+        "original_value": 1.3,
+        "mutated_value": 0.73,
+        "threshold": 0.9,
+        "description": "Narrowed staircase from 1.3 to 0.73 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8681,
+        "mutated_value": 0.7647,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 86.81% to 76.47% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8681,
+        "mutated_value": 2.7516,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8681 to 2.7516 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 7803,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 10154,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5550,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 2,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_0",
+        "original_value": 16.72,
+        "mutated_value": 6.54,
+        "threshold": 7.5,
+        "description": "[REPAIR] Shrunk bedroom area from 16.72 to 6.54 m\u00b2 (effective minimum: 7.5 m\u00b2, relaxed for non-largest bedroom)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_1",
+        "original_value": 3.71,
+        "mutated_value": 2.18,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.71 to 2.18 m (minimum: 2.4 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 12486,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8389,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 83.89% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8389,
+        "mutated_value": 4.343,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8389 to 4.3430 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 8,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 7 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 10079,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 6939,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 6920,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 14789,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_2",
+        "original_value": 1.82,
+        "mutated_value": 0.45,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.82 to 0.45 m (minimum: 1.0 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 3.75,
+        "mutated_value": 0.55,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.75 to 0.55 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.776,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 77.60% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.776,
+        "mutated_value": 3.801,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7760 to 3.8010 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 12010,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5491,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.04])"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8301,
+        "mutated_value": 0.9148,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 83.01% to 91.48% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8301,
+        "mutated_value": 3.0616,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8301 to 3.0616 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 5,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 4 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 16684,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 7571,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 16261,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 5917,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.6751,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 67.51% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.6751,
+        "mutated_value": 3.5739,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.6751 to 3.5739 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 6,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 5 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 10486,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 1572,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 7,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7881,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 78.81% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7881,
+        "mutated_value": 3.3101,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7881 to 3.3101 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "living_0",
+        "original_value": 44.53,
+        "mutated_value": 6.42,
+        "threshold": 9.5,
+        "description": "Shrunk living area from 44.53 to 6.42 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "living_0",
+        "original_value": 8.51,
+        "mutated_value": 1.37,
+        "threshold": 2.4,
+        "description": "Narrowed living width from 8.51 to 1.37 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_1",
+        "original_value": 4.61,
+        "mutated_value": 1.16,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 4.61 to 1.16 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_1",
+        "original_value": 1.54,
+        "mutated_value": 0.57,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.54 to 0.57 m (minimum: 1.0 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FRONTDOOR",
+        "target": "front_door",
+        "original_value": 1,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 1 front door(s) (original widths: [1.21])"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 2343,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 7,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 6 window(s): now 1 windows for 2 bathrooms"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8636,
+        "mutated_value": 0.9191,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 86.36% to 91.91% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8636,
+        "mutated_value": 3.3268,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8636 to 3.3268 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 12157,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 795,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 8095,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 1441,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 10476,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 934908,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 423,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 3,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_1",
+        "original_value": 3.68,
+        "mutated_value": 2.15,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.68 to 2.15 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_1",
+        "original_value": 4.58,
+        "mutated_value": 1.33,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 4.58 to 1.33 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 4,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 3 window(s): now 1 windows for 2 bathrooms"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 98,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 1,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 1721,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_4",
+        "original_value": 4.78,
+        "mutated_value": 1.23,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 4.78 to 1.23 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_0",
+        "original_value": 4.78,
+        "mutated_value": 1.24,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 4.78 to 1.24 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 8,
+        "mutated_value": 6,
+        "threshold": 7,
+        "description": "Removed 2 window(s): now 6 windows for 7 bathrooms"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.8544,
+        "mutated_value": 0.8193,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 85.44% to 81.93% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.8544,
+        "mutated_value": 2.5305,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8544 to 2.5305 (maximum: 2.5)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 4810,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 520,
+    "is_illegal": true,
+    "difficulty": "medium",
+    "n_violations": 6,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.7857,
+        "mutated_value": 0.8879,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 78.57% to 88.79% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.7857,
+        "mutated_value": 2.9213,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.7857 to 2.9213 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bathroom_3",
+        "original_value": 4.4,
+        "mutated_value": 1.19,
+        "threshold": 1.5,
+        "description": "Shrunk bathroom area from 4.4 to 1.19 m\u00b2 (minimum: 1.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_3",
+        "original_value": 1.6,
+        "mutated_value": 0.8,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.6 to 0.8 m (minimum: 1.0 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-AREA",
+        "target": "bedroom_0",
+        "original_value": 14.76,
+        "mutated_value": 5.74,
+        "threshold": 9.5,
+        "description": "Shrunk bedroom area from 14.76 to 5.74 m\u00b2 (minimum: 9.5 m\u00b2)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 3.78,
+        "mutated_value": 1.25,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.78 to 1.25 m (minimum: 2.4 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 4178,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 8,
+    "mutations": [
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-FDWIDTH",
+        "target": "front_door_0",
+        "original_value": 1.31,
+        "mutated_value": 0.42,
+        "threshold": 0.9,
+        "description": "Narrowed front door from 1.31 to 0.42 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_4",
+        "original_value": 0.92,
+        "mutated_value": 0.43,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.92 to 0.43 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_6",
+        "original_value": 0.87,
+        "mutated_value": 0.27,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.87 to 0.27 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "fire_safety_egress",
+        "rule_id": "FS-DOORWIDTH",
+        "target": "door_5",
+        "original_value": 0.77,
+        "mutated_value": 0.38,
+        "threshold": 0.9,
+        "description": "Narrowed door from 0.77 to 0.38 m (minimum: 0.9 m)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "kitchen_0",
+        "original_value": 0.0151,
+        "mutated_value": 0.0156,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0151 to 0.0156 (window area: 0.182 \u2192 0.188 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-RATIO",
+        "target": "bedroom_0",
+        "original_value": 0.006,
+        "mutated_value": 0.0134,
+        "threshold": 0.1,
+        "description": "Reduced ventilation ratio from 0.0060 to 0.0134 (window area: 0.1 \u2192 0.222 m\u00b2; minimum ratio: 0.10)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bathroom_1",
+        "original_value": 1.91,
+        "mutated_value": 0.38,
+        "threshold": 1.0,
+        "description": "Narrowed bathroom width from 1.91 to 0.38 m (minimum: 1.0 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 3.39,
+        "mutated_value": 0.31,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.39 to 0.31 m (minimum: 2.4 m)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 13991,
+    "is_illegal": true,
+    "difficulty": "subtle",
+    "n_violations": 4,
+    "mutations": [
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.865,
+        "mutated_value": 0.7597,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 86.50% to 75.97% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.865,
+        "mutated_value": 2.6387,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.8650 to 2.6387 (maximum: 2.5)"
+      },
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 5,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 4 window(s): now 1 windows for 2 bathrooms"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-HABITABLE",
+        "target": "plan",
+        "original_value": 3,
+        "mutated_value": 0,
+        "threshold": 1,
+        "description": "Removed all 3 habitable rooms (living/bedroom)"
+      }
+    ]
+  },
+  {
+    "original_plan_id": 7326,
+    "is_illegal": false,
+    "difficulty": null,
+    "n_violations": 0,
+    "mutations": []
+  },
+  {
+    "original_plan_id": 1559,
+    "is_illegal": true,
+    "difficulty": "obvious",
+    "n_violations": 5,
+    "mutations": [
+      {
+        "category": "ventilation_light",
+        "rule_id": "VL-BATH-WINDOW",
+        "target": "bathrooms",
+        "original_value": 5,
+        "mutated_value": 1,
+        "threshold": 2,
+        "description": "Removed 4 window(s): now 1 windows for 2 bathrooms"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-COVERAGE",
+        "target": "plan",
+        "original_value": 0.6764,
+        "mutated_value": 0.99,
+        "threshold": 0.75,
+        "description": "Inflated ground coverage from 67.64% to 99.00% (maximum: 75%)"
+      },
+      {
+        "category": "setbacks_far",
+        "rule_id": "SF-FAR",
+        "target": "plan",
+        "original_value": 0.6764,
+        "mutated_value": 4.8808,
+        "threshold": 2.5,
+        "description": "Inflated FAR from 0.6764 to 4.8808 (maximum: 2.5)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "living_0",
+        "original_value": 8.3,
+        "mutated_value": 0.54,
+        "threshold": 2.4,
+        "description": "Narrowed living width from 8.3 to 0.54 m (minimum: 2.4 m)"
+      },
+      {
+        "category": "room_dimensions",
+        "rule_id": "RD-WIDTH",
+        "target": "bedroom_0",
+        "original_value": 3.96,
+        "mutated_value": 0.99,
+        "threshold": 2.4,
+        "description": "Narrowed bedroom width from 3.96 to 0.99 m (minimum: 2.4 m)"
+      }
+    ]
+  }
+]

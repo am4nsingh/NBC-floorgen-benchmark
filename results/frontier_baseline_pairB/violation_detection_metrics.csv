@@ -1,0 +1,3 @@
+llm,binary_accuracy,precision,true_positive_rate_recall,true_negative_rate_specificity,false_positive_rate,f1_score,mutation_detection_rate,parse_success_rate,total_false_positives,mo_binary_accuracy,mo_precision,mo_true_positive_rate_recall,mo_true_negative_rate_specificity,mo_false_positive_rate,mo_f1_score,mo_mutation_detection_rate,mo_total_false_positives
+or_deepseek,0.795,0.7122,0.99,0.6,0.4,0.8285,0.761,1.0,444,0.785,0.708,0.97,0.6,0.4,0.8186,0.7643,435
+or_claude_haiku,0.715,0.6424,0.97,0.46,0.54,0.7729,0.839,0.79,1244,0.71,0.64,0.96,0.46,0.54,0.768,0.8327,1210

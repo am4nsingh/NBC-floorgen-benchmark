@@ -1,0 +1,2 @@
+model,n_specs,parse_success_rate,schema_valid_rate,avg_compliance_rate,fully_compliant_rate,llm_errors
+llama3.1,200,1.0,1.0,1.0,1.0,0
