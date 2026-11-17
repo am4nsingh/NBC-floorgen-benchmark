@@ -43,14 +43,16 @@ NBC_ROOM_MINIMUMS = {
     "living":   {"min_area": 9.5,  "min_width": 2.4, "label": "Habitable room (living)"},
     "bedroom":  {"min_area": 9.5,  "min_width": 2.4, "label": "Habitable room (bedroom)"},
     "kitchen":  {"min_area": 5.0,  "min_width": 1.8, "label": "Kitchen"},
-    "bathroom": {"min_area": 1.8,  "min_width": 1.2, "label": "Bathroom (combined bath+WC)"},
+    "bathroom": {"min_area": 1.8,  "min_width": 1.2, "label": "Bathroom (bath-only)"},
     "balcony":  {"min_area": 0.0,  "min_width": 0.0, "label": "Balcony"},
     "storage":  {"min_area": 0.0,  "min_width": 0.0, "label": "Storage"},
     "stair":    {"min_area": 0.0,  "min_width": 0.0, "label": "Staircase"},
     "veranda":  {"min_area": 0.0,  "min_width": 0.0, "label": "Veranda"},
 }
 
-NBC_MIN_HEIGHT_M = 2.75
+# NOTE: NBC_MIN_HEIGHT_M (2.75 m, NBC ceiling-height minimum) was removed
+# 2026-07-05: it was defined but never used — ResPlan carries no height data,
+# so no height rule exists in the engine and none is claimed in the papers.
 
 
 def check_room_dimensions(plan: dict) -> List[CheckResult]:
@@ -62,11 +64,11 @@ def check_room_dimensions(plan: dict) -> List[CheckResult]:
       - Second habitable room: >= 7.5 m2, min width 2.1 m
       - Kitchen (separate dining): >= 5.0 m2, min width 1.8 m
       - Kitchen-cum-dining: >= 7.5 m2, min width 2.1 m
-      - Bathroom (combined bath+WC): >= 1.8 m2, min width 1.2 m
-        (Water closet only would be >= 1.1 m2, min width 0.9 m, but our
-         spec schema does not distinguish bathroom sub-types, so we
-         apply the stricter combined-bath threshold uniformly. Patched
-         2026-04-25 from earlier midpoint values 1.5/1.0 to align with
+      - Bathroom (bath-only): >= 1.8 m2, min width 1.2 m
+        (NBC 2016 Part 3 Cl. 12.4.2 specifies 2.8 m2 for combined
+         bath+WC and 1.8 m2 for bath-only. Since the ResPlan schema
+         does not encode WC fixtures, we conservatively apply the
+         bath-only threshold. Patched 2026-04-25 to align with
          NBC 2016 Part 3 Cl. 8.2.1.)
     """
     results = []
@@ -148,7 +150,7 @@ def check_room_dimensions(plan: dict) -> List[CheckResult]:
         results.append(CheckResult(
             category="room_dimensions",
             rule_id="RD-RATIO",
-            rule_description="Room aspect ratio (max_dim / min_dim) <= 2.5 (NBC 2016 Part 3, Cl. 8 proportions)",
+            rule_description="Room aspect ratio (max_dim / min_dim) <= 2.5 (design best practice for usable room proportions; no explicit NBC clause)",
             target=target,
             value=ratio,
             threshold=2.5,
@@ -166,7 +168,7 @@ def check_room_dimensions(plan: dict) -> List[CheckResult]:
         results.append(CheckResult(
             category="room_dimensions",
             rule_id="RD-BALCONY",
-            rule_description=f"Balcony minimum depth >= {NBC_MIN_BALCONY_DEPTH_M} m (NBC 2016 Part 3 usable outdoor space)",
+            rule_description=f"Balcony minimum depth >= {NBC_MIN_BALCONY_DEPTH_M} m (usability heuristic; NBC Cl. 8.4.1(d) sets max projection 1.2 m, no min depth)",
             target=target,
             value=room["min_dim_m"],
             threshold=NBC_MIN_BALCONY_DEPTH_M,
@@ -203,12 +205,11 @@ def check_ventilation_light(plan: dict) -> List[CheckResult]:
       - Each bathroom must be matched by at least one window
         of area >= 0.3 m2  (VL-BATH-WINDOW-AREA).
 
-    NOTE on the 0.3 m^2 threshold: NBC 2016 Cl. 9.4.4 states 0.37 m^2
-    for bathroom windows. The engine relaxes that to 0.3 m^2 to
-    accommodate the ResPlan-derived geometry, where window opening
-    area is approximated from polygon footprint and is systematically
-    underestimated. If you re-tighten this, also update the prompts
-    in nbc_benchmark/prompts/templates.py.
+    NOTE on the 0.3 m^2 threshold: NBC 2016 Part 3, Cl. 12.4.3(f)
+    specifies bathroom windows shall have area >= 0.3 m^2. The
+    pipeline threshold of 0.3 m^2 is the correct NBC value (an
+    earlier comment erroneously cited Cl. 9.4.4 and 0.37 m^2 --
+    that was incorrect; corrected 2026-05-21).
     """
     results = []
     ventilation = plan.get("ventilation", [])
@@ -248,7 +249,7 @@ def check_ventilation_light(plan: dict) -> List[CheckResult]:
         results.append(CheckResult(
             category="ventilation_light",
             rule_id="VL-BATH-WINDOW",
-            rule_description="Bathrooms must have window opening >= 0.3 m2 (100% openable) or mechanical exhaust (NBC 2016 Part 3, Cl. 9.4.4). Engine encodes a count heuristic: 1 window per bathroom.",
+            rule_description="Bathrooms must have window opening >= 0.3 m2 (100% openable) or mechanical exhaust (NBC 2016 Part 3, Cl. 12.4.3(f)). Engine encodes a count heuristic: 1 window per bathroom.",
             target="bathrooms",
             value=window_count,
             threshold=len(bathroom_rooms),
@@ -265,7 +266,7 @@ def check_ventilation_light(plan: dict) -> List[CheckResult]:
         results.append(CheckResult(
             category="ventilation_light",
             rule_id="VL-BATH-WINDOW-AREA",
-            rule_description="Windows with area >= 0.3 m2 must be >= bathroom count (NBC 2016 Part 3, Cl. 9.4.4)",
+            rule_description="Windows with area >= 0.3 m2 must be >= bathroom count (NBC 2016 Part 3, Cl. 12.4.3(f))",
             target="bathrooms",
             value=qualifying_windows,
             threshold=len(bathroom_rooms),
@@ -285,18 +286,18 @@ def check_ventilation_light(plan: dict) -> List[CheckResult]:
 # 3. FIRE SAFETY & EGRESS (NBC 2016, Part 4)
 # =====================================================================
 
-NBC_MIN_DOOR_WIDTH_M = 0.9
-NBC_MIN_FRONT_DOOR_WIDTH_M = 0.9
-NBC_MIN_STAIR_WIDTH_M = 0.9
+NBC_MIN_DOOR_WIDTH_M = 0.9           # Interior (non-exit) doors -- design standard, no specific NBC clause
+NBC_MIN_FRONT_DOOR_WIDTH_M = 1.0     # NBC 2016 Part 4, Cl. 4.4.2.4.1(b): exit doorway >= 1000 mm
+NBC_MIN_STAIR_WIDTH_M = 1.0          # NBC 2016 Part 3, Cl. 12.18.1.1 / Part 4, Cl. 4.4.2.4.3: residential staircase >= 1.0 m
 NBC_MIN_STAIR_WIDTH_HIGHRISE_M = 1.25
 
 
 def check_fire_safety_egress(plan: dict) -> List[CheckResult]:
     """
     Check fire safety and means of egress:
-      - Minimum door widths (>= 0.9 m for residential)
-      - Front door / main exit presence and width
-      - Staircase width (>= 0.9 m low-rise, >= 1.25 m high-rise)
+      - Front door / main exit presence and width (>= 1.0 m per NBC Cl. 4.4.2.4.1)
+      - Interior door widths (>= 0.9 m design standard)
+      - Staircase width (>= 1.0 m residential per Cl. 12.18.1.1, >= 1.25 m high-rise)
       - At least one means of egress
     """
     results = []
@@ -318,7 +319,7 @@ def check_fire_safety_egress(plan: dict) -> List[CheckResult]:
         results.append(CheckResult(
             category="fire_safety_egress",
             rule_id="FS-FDWIDTH",
-            rule_description=f"Front door width >= {NBC_MIN_FRONT_DOOR_WIDTH_M} m (NBC 2016 Part 4)",
+            rule_description=f"Front door width >= {NBC_MIN_FRONT_DOOR_WIDTH_M} m (NBC 2016 Part 4, Cl. 4.4.2.4.1(b))",
             target=f"front_door_{i}",
             value=w,
             threshold=NBC_MIN_FRONT_DOOR_WIDTH_M,
@@ -330,7 +331,7 @@ def check_fire_safety_egress(plan: dict) -> List[CheckResult]:
         results.append(CheckResult(
             category="fire_safety_egress",
             rule_id="FS-DOORWIDTH",
-            rule_description=f"Door width >= {NBC_MIN_DOOR_WIDTH_M} m (NBC 2016 Part 4)",
+            rule_description=f"Interior door width >= {NBC_MIN_DOOR_WIDTH_M} m (design standard; NBC exit-door minimum is 1.0 m per Cl. 4.4.2.4.1)",
             target=f"door_{i}",
             value=w,
             threshold=NBC_MIN_DOOR_WIDTH_M,
@@ -342,7 +343,7 @@ def check_fire_safety_egress(plan: dict) -> List[CheckResult]:
         results.append(CheckResult(
             category="fire_safety_egress",
             rule_id="FS-STAIRWIDTH",
-            rule_description=f"Staircase width >= {NBC_MIN_STAIR_WIDTH_M} m (NBC 2016 Part 4, low-rise residential)",
+            rule_description=f"Staircase width >= {NBC_MIN_STAIR_WIDTH_M} m (NBC 2016 Part 3, Cl. 12.18.1.1 / Part 4, Cl. 4.4.2.4.3)",
             target=f"stair_{stair['index']}",
             value=stair["min_dim_m"],
             threshold=NBC_MIN_STAIR_WIDTH_M,
@@ -351,6 +352,14 @@ def check_fire_safety_egress(plan: dict) -> List[CheckResult]:
         ))
 
     # FS-STAIRWIDTH-HIGHRISE: 1.25 m threshold when implied FAR > 1.0 (multi-story)
+    # KNOWN DISCREPANCY (documented 2026-07-05, behaviour unchanged to preserve
+    # the scoring provenance of the published runs): the engine derives the
+    # trigger from implied_far = sum(room areas)/plot_area below, while the
+    # evaluation prompts (templates.py) instruct models to trigger on
+    # coverage_far.far > 1.0 (the mutable far proxy). On SF-FAR-mutated plans
+    # a model following the prompt flags HIGHRISE where the engine does not;
+    # such flags count toward false positives. Align both predicates before
+    # any future re-run.
     stair_count_hs = egress.get("staircase_count", 0)
     if stair_count_hs > 0:
         rooms_hs = plan.get("rooms", [])

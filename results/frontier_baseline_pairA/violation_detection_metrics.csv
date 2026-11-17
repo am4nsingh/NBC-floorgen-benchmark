@@ -1,3 +1,0 @@
-llm,binary_accuracy,precision,true_positive_rate_recall,true_negative_rate_specificity,false_positive_rate,f1_score,mutation_detection_rate,parse_success_rate,total_false_positives,mo_binary_accuracy,mo_precision,mo_true_positive_rate_recall,mo_true_negative_rate_specificity,mo_false_positive_rate,mo_f1_score,mo_mutation_detection_rate,mo_total_false_positives
-or_llama_70b,0.5,0.5,1.0,0.0,1.0,0.6667,0.7,1.0,1799,0.5,0.5,1.0,0.0,1.0,0.6667,0.8023,1752
-or_gpt4o_mini,0.5,0.5,1.0,0.0,1.0,0.6667,0.561,1.0,1994,0.5,0.5,1.0,0.0,1.0,0.6667,0.6502,1975

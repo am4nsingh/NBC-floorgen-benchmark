@@ -83,6 +83,11 @@ def main():
     parser.add_argument("--max-violations", type=int, default=3,
                         help="Max violations per illegal plan (default: 3)")
 
+    # Strategy
+    parser.add_argument("--strategy", default="baseline",
+                        choices=["baseline", "decomposed", "fewshot_decomposed", "intermediate"],
+                        help="Detection strategy (default: baseline)")
+
     parser.add_argument("--log-level", default="INFO",
                         choices=["DEBUG", "INFO", "WARNING", "ERROR"])
 
@@ -108,6 +113,7 @@ def main():
         print(f"  Total         : {total}")
         print(f"  Violations    : {args.min_violations}-{args.max_violations} per illegal plan")
     print(f"  LLMs          : {', '.join(args.llms)}")
+    print(f"  Strategy      : {args.strategy}")
     print()
 
     config = BenchmarkConfig(
@@ -130,6 +136,7 @@ def main():
         config=config,
         resplan_path=args.pkl,
         dataset_path=args.dataset,
+        strategy=args.strategy,
     )
 
     # Reports

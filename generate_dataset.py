@@ -1,27 +1,16 @@
 #!/usr/bin/env python3
 """
-generate_dataset.py — One-time dataset generator.
+generate_dataset.py -- One-time dataset generator.
 
-Generates the 600-plan paper dataset (300 legal + 100 subtle + 100 medium
-+ 100 obvious violations) and saves it to a JSON file.  Subsequent benchmark
+Generates the paper dataset and saves it to a JSON file.  Subsequent benchmark
 runs can load this file with --dataset, skipping all regeneration.
 
 Usage:
-    # Default paper split (600 plans)
     python generate_dataset.py --pkl path/to/ResPlan.pkl
-
-    # Custom split sizes
     python generate_dataset.py --pkl path/to/ResPlan.pkl \
-        --n-legal 400 --n-subtle 150 --n-medium 150 --n-obvious 100
-
-    # Custom output path
+        --n-legal 500 --n-subtle 200 --n-medium 200 --n-obvious 200
     python generate_dataset.py --pkl path/to/ResPlan.pkl \
         --output datasets/my_dataset.json
-
-Output:
-    A single JSON file containing all plans with their labels, mutations,
-    difficulty tiers, and ground-truth metadata.  This file is fully
-    self-contained — no ResPlan.pkl or Shapely needed at evaluation time.
 """
 
 import argparse
@@ -41,26 +30,20 @@ from nbc_benchmark.data.mutator import (
 )
 from nbc_benchmark.nbc_rules.rules import evaluate_plan, summarise_results
 from nbc_benchmark.utils.helpers import setup_logging
-from rescale_dataset import rescale_plan  # rescale before mutation
+from rescale_dataset import rescale_plan
 
 
-# ─────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------
 # Mutation-vs-plan zombie audit
-# ─────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------
 
-# Tolerances for numerical comparison between manifest and plan data
-_TOL_AREA = 0.02     # m²
+_TOL_AREA = 0.02     # m2
 _TOL_LEN = 0.02      # m
 _TOL_RATIO = 0.001   # ratio
 
 
-def _audit_mutation_present(plan: dict, mut: dict) -> Tuple[bool, str]:
-    """Return (present, observed_str) for a single mutation entry.
-
-    A mutation is "present" if the plan's actual data matches the
-    mutation's `mutated_value` for the rule's target field. If present
-    is False the mutation is a zombie — recorded but not observable.
-    """
+def _audit_mutation_present(plan, mut):
+    """Return (present, observed_str) for a single mutation entry."""
     rule = mut.get("rule_id")
     target = mut.get("target", "")
     mutated = mut.get("mutated_value")
@@ -86,10 +69,54 @@ def _audit_mutation_present(plan: dict, mut: dict) -> Tuple[bool, str]:
             return (abs(room["area_sqm"] - mutated) <= _TOL_AREA, str(room["area_sqm"]))
         return (abs(room["min_dim_m"] - mutated) <= _TOL_LEN, str(room["min_dim_m"]))
 
+    if rule == "RD-RATIO":
+        try:
+            rt, idx_str = target.rsplit("_", 1)
+            idx = int(idx_str)
+        except (ValueError, AttributeError):
+            return (False, "(unparseable target)")
+        room = next(
+            (r for r in plan.get("rooms", [])
+             if r.get("room_type") == rt and r.get("room_index") == idx),
+            None,
+        )
+        if room is None:
+            return (False, "(room missing)")
+        w = room.get("width_m", 0)
+        h = room.get("height_m", 0)
+        md = room.get("min_dim_m", 0)
+        if md <= 0:
+            return (False, "(min_dim_m is zero)")
+        max_dim = max(w, h) if (w > 0 and h > 0) else (w or h)
+        observed_ratio = round(max_dim / md, 4)
+        return (abs(observed_ratio - mutated) <= 0.02, str(observed_ratio))
+
+    if rule == "RD-BALCONY":
+        try:
+            _, idx_str = target.rsplit("_", 1)
+            idx = int(idx_str)
+        except (ValueError, AttributeError):
+            return (False, "(unparseable target)")
+        room = next(
+            (r for r in plan.get("rooms", [])
+             if r.get("room_type") == "balcony" and r.get("room_index") == idx),
+            None,
+        )
+        if room is None:
+            return (False, "(balcony missing)")
+        return (abs(room["min_dim_m"] - mutated) <= _TOL_LEN, str(room["min_dim_m"]))
+
     if rule == "RD-HABITABLE":
         observed = sum(
             1 for r in plan.get("rooms", [])
             if r.get("room_type") in ("living", "bedroom")
+        )
+        return (observed == mutated, str(observed))
+
+    if rule == "VL-BATH-WINDOW-AREA":
+        observed = sum(
+            1 for o in plan.get("openings", [])
+            if o.get("type") == "window" and (o.get("area_sqm") or 0.0) >= 0.3
         )
         return (observed == mutated, str(observed))
 
@@ -154,14 +181,11 @@ def _audit_mutation_present(plan: dict, mut: dict) -> Tuple[bool, str]:
             return (False, "(far missing)")
         return (abs(observed - mutated) <= _TOL_RATIO, str(observed))
 
-    # Unknown rule — be conservative and flag as not auditable
     return (False, f"(unknown rule {rule})")
 
 
-def audit_zombies(mixed_dataset: list) -> list:
-    """Walk every illegal plan; return a list of (plan_id, mutation, observed)
-    tuples for any zombie mutation. Empty list = clean.
-    """
+def audit_zombies(mixed_dataset):
+    """Walk every illegal plan; return zombie mutation list. Empty = clean."""
     zombies = []
     for entry in mixed_dataset:
         if not entry.get("is_illegal", False):
@@ -180,7 +204,6 @@ def audit_zombies(mixed_dataset: list) -> list:
     return zombies
 
 
-# Default output directory
 DATASETS_DIR = Path(__file__).parent / "datasets"
 
 
@@ -188,40 +211,20 @@ def main():
     parser = argparse.ArgumentParser(
         description="Generate and save the NBC benchmark dataset (one-time)"
     )
-    parser.add_argument(
-        "--pkl", required=True,
-        help="Path to ResPlan.pkl dataset file",
-    )
-    parser.add_argument(
-        "--output", default=None,
-        help="Output JSON file path (default: datasets/paper_600.json)",
-    )
+    parser.add_argument("--pkl", required=True, help="Path to ResPlan.pkl dataset file")
+    parser.add_argument("--output", default=None, help="Output JSON file path")
     parser.add_argument("--seed", type=int, default=42, help="Random seed (default: 42)")
-
-    # Split sizes
-    parser.add_argument("--n-legal", type=int, default=300,
-                        help="Number of legal (clean) plans (default: 300)")
-    parser.add_argument("--n-subtle", type=int, default=100,
-                        help="Number of subtle-violation plans (default: 100)")
-    parser.add_argument("--n-medium", type=int, default=100,
-                        help="Number of medium-violation plans (default: 100)")
-    parser.add_argument("--n-obvious", type=int, default=100,
-                        help="Number of obvious-violation plans (default: 100)")
-
-    # Violation parameters
-    parser.add_argument("--min-violations", type=int, default=1,
-                        help="Min violations per illegal plan (default: 1)")
-    parser.add_argument("--max-violations", type=int, default=3,
-                        help="Max violations per illegal plan (default: 3)")
-
-    # NBC check categories (stored in the dataset for reference)
+    parser.add_argument("--n-legal", type=int, default=300)
+    parser.add_argument("--n-subtle", type=int, default=100)
+    parser.add_argument("--n-medium", type=int, default=100)
+    parser.add_argument("--n-obvious", type=int, default=100)
+    parser.add_argument("--min-violations", type=int, default=1)
+    parser.add_argument("--max-violations", type=int, default=3)
     parser.add_argument(
         "--categories", nargs="+",
         default=["room_dimensions", "ventilation_light",
                  "fire_safety_egress", "setbacks_far"],
-        help="NBC check categories",
     )
-
     parser.add_argument("--log-level", default="INFO",
                         choices=["DEBUG", "INFO", "WARNING", "ERROR"])
 
@@ -230,7 +233,6 @@ def main():
 
     total = args.n_legal + args.n_subtle + args.n_medium + args.n_obvious
 
-    # Determine output path
     if args.output:
         output_path = Path(args.output)
     else:
@@ -240,7 +242,7 @@ def main():
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     print("=" * 60)
-    print("  NBC Benchmark — Dataset Generator")
+    print("  NBC Benchmark -- Dataset Generator")
     print("=" * 60)
     print(f"  ResPlan.pkl   : {args.pkl}")
     print(f"  Legal (clean) : {args.n_legal}")
@@ -254,40 +256,23 @@ def main():
     print("=" * 60)
     print()
 
-    # ── 1. Load plans from ResPlan.pkl ──────────────────────────────
     print("[1/5] Loading and sampling plans from ResPlan.pkl...")
-    plans = prepare_benchmark_data(
-        pkl_path=args.pkl,
-        n=total,
-        seed=args.seed,
-    )
+    plans = prepare_benchmark_data(pkl_path=args.pkl, n=total, seed=args.seed)
     print(f"       Loaded {len(plans)} structured plans.")
 
-    # ── 2. Rescale plans BEFORE mutation ────────────────────────────
-    # Rescaling converts CAD/pixel units to real metres. The mutator's
-    # NBC thresholds (e.g., min_area=9.5 m²) are in metres, so the
-    # mutator MUST run on rescaled plans for the unit calculus to be
-    # correct. Rescaling-after-mutation (the legacy ordering) caused
-    # zombie mutations: mutated values got divided by the area_factor,
-    # producing sub-artefact-filter values that were dropped during
-    # rescaling, leaving the manifest pointing at non-existent rooms.
-    print("[2/5] Rescaling plans (CAD units → real metres)...")
+    print("[2/5] Rescaling plans (CAD units -> real metres)...")
     rescaled_plans = [rescale_plan(p) for p in plans]
     rooms_before = sum(len(p.get("rooms", [])) for p in plans)
     rooms_after = sum(len(p.get("rooms", [])) for p in rescaled_plans)
-    print(f"       Rooms: {rooms_before} before → {rooms_after} after "
+    print(f"       Rooms: {rooms_before} before -> {rooms_after} after "
           f"({rooms_before - rooms_after} artefacts dropped).")
 
-    # ── 3. Create mutated dataset (now in real metres) ──────────────
     print("[3/5] Creating paper-ready dataset with mutations...")
     mixed_dataset = create_paper_dataset(
         rescaled_plans,
-        n_legal=args.n_legal,
-        n_subtle=args.n_subtle,
-        n_medium=args.n_medium,
-        n_obvious=args.n_obvious,
-        min_violations=args.min_violations,
-        max_violations=args.max_violations,
+        n_legal=args.n_legal, n_subtle=args.n_subtle,
+        n_medium=args.n_medium, n_obvious=args.n_obvious,
+        min_violations=args.min_violations, max_violations=args.max_violations,
         seed=args.seed,
     )
 
@@ -298,10 +283,6 @@ def main():
           f"{n_legal_actual} legal + {n_illegal} illegal "
           f"({total_mutations} total mutations)")
 
-    # ── 3b. Zombie-mutation audit ───────────────────────────────────
-    # Every recorded mutation must be observable in the plan data.
-    # Refuse to write a dataset that contains ground-truth manifest
-    # entries the LLM cannot verify against the plan.
     print("[3b/5] Auditing mutations vs. plan data (zombie check)...")
     zombies = audit_zombies(mixed_dataset)
     if zombies:
@@ -312,13 +293,11 @@ def main():
                   f"mutated={z['mutated_value']!s:<8} "
                   f"observed={z['observed']}")
         raise SystemExit(
-            "Refusing to write dataset with zombie mutations. The mutator "
-            "produced a manifest entry that does not match the plan data. "
+            "Refusing to write dataset with zombie mutations. "
             "Inspect the listed mutations and fix the mutator before retrying."
         )
     print(f"       OK: all {total_mutations} mutations match plan data.")
 
-    # ── 4. Compute ground truth for every plan ──────────────────────
     print("[4/5] Computing ground-truth NBC checks for all plans...")
     ground_truths = []
     for entry in mixed_dataset:
@@ -326,45 +305,32 @@ def main():
         ground_truths.append(gt)
     print(f"       Computed ground truth for {len(ground_truths)} plans.")
 
-    # ── 5. Save to JSON ─────────────────────────────────────────────
     print(f"[5/5] Saving dataset to {output_path}...")
-
     dataset_stats = get_paper_dataset_stats(mixed_dataset)
 
     dataset_file = {
         "metadata": {
-            "description": "NBC Floor Plan Benchmark — Pre-generated dataset",
+            "description": "NBC Floor Plan Benchmark -- Pre-generated dataset",
             "generated_at": datetime.utcnow().isoformat() + "Z",
             "generator": "generate_dataset.py",
-            "generator_version": "v2 (rescale-before-mutate, zombie-audited)",
+            "generator_version": "v3 (rescale-before-mutate, zombie-audited, 11-rule)",
             "seed": args.seed,
             "split": {
-                "n_legal": args.n_legal,
-                "n_subtle": args.n_subtle,
-                "n_medium": args.n_medium,
-                "n_obvious": args.n_obvious,
+                "n_legal": args.n_legal, "n_subtle": args.n_subtle,
+                "n_medium": args.n_medium, "n_obvious": args.n_obvious,
                 "total": total,
             },
             "violations_per_plan": {
-                "min": args.min_violations,
-                "max": args.max_violations,
+                "min": args.min_violations, "max": args.max_violations,
             },
             "categories": args.categories,
             "statistics": dataset_stats,
-            # Output of generate_dataset.py is already in real metres.
-            # rescale_dataset.py is a no-op on this output and only useful
-            # for legacy datasets produced by older versions.
             "rescaled": True,
             "rescaled_at": datetime.utcnow().isoformat() + "Z",
             "rescaling_method": (
-                "Rescaling integrated into generate_dataset.py: each "
-                "structured plan is rescaled (carpet/reported area_factor; "
-                "lengths divided by sqrt(area_factor); door widths from "
-                "max(bbox); rooms < 0.5 m² dropped) BEFORE mutation. "
-                "Mutations therefore operate on real-metre values and are "
-                "preserved unchanged in the final output. Post-generation "
-                "zombie audit verifies every mutation is observable in the "
-                "plan data."
+                "Per-plan rescaling integrated into generate_dataset.py. "
+                "Mutations operate on real-metre values. "
+                "Post-generation zombie audit verifies observability."
             ),
         },
         "plans": [],
@@ -401,7 +367,6 @@ def main():
     print()
     print("  To run the benchmark with this dataset:")
     print(f"    python run_benchmark.py --dataset \"{output_path}\" --llms llama3")
-    print(f"    python run_paper_benchmark.py --dataset \"{output_path}\" --llms gpt4o claude")
     print("=" * 60)
 
 

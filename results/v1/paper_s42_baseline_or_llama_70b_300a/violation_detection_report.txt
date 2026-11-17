@@ -1,0 +1,93 @@
+============================================================================
+NBC FLOOR PLAN BENCHMARK — VIOLATION DETECTION REPORT
+============================================================================
+Run tag     : N/A
+Mode        : N/A
+Timestamp   : N/A
+Sample size : N/A
+Difficulty  : N/A
+Legal plans : N/A
+Illegal plans: N/A
+Total mutations: N/A
+LLMs        : 
+Gated rules : (none)
+
+PRIMARY — MUTATION-ONLY SCORING (Route 1 + 2)
+  Rules excluded from scoring: (none).  These rules fire natively on legal source plans due to missing per-room window area and plot-area metadata in ResPlan, so including them biases FPR upward without reflecting real detection quality.
+
+────────────────────────────────────────────────────────────────────────────
+MUTATION-ONLY METRICS (primary)
+────────────────────────────────────────────────────────────────────────────
+Metric                              or_llama_70b
+────────────────────────────────────────────────────────────────────────────
+Binary Accuracy                          50.00% 
+Precision                                50.00% 
+Recall (TPR)                             99.33% 
+Specificity (TNR)                         0.67% 
+False Positive Rate                      99.33% 
+F1 Score                                 66.52% 
+
+  Confusion matrices:
+    or_llama_70b  TP= 149  FP= 149  FN=   1  TN=   1
+
+  Per-mutation:
+  Metric                            or_llama_70b
+  Mutation Detection Rate                77.21% 
+  Total Mutations Injected                  373 
+  Total Mutations Detected                  288 
+  Total False Positives                    2695 
+
+  By difficulty:
+    SUBTLE:
+      Binary Recall                       100.00% 
+      Mutation Detection                   80.31% 
+    MEDIUM:
+      Binary Recall                       100.00% 
+      Mutation Detection                   70.69% 
+    OBVIOUS:
+      Binary Recall                       100.00% 
+      Mutation Detection                   80.62% 
+
+  By category (mutation detection rate):
+
+SUPPLEMENTARY — LEGACY SCORING (all rules)
+  Shown for comparison; treats every NBC rule equally including the gated ones. Legal-plan FPR is usually inflated because gated rules fire on ~every legal plan.
+
+────────────────────────────────────────────────────────────────────────────
+LEGACY METRICS (all rules)
+────────────────────────────────────────────────────────────────────────────
+Metric                              or_llama_70b
+────────────────────────────────────────────────────────────────────────────
+Binary Accuracy                          50.00% 
+Precision                                50.00% 
+Recall (TPR)                             99.33% 
+Specificity (TNR)                         0.67% 
+False Positive Rate                      99.33% 
+F1 Score                                 66.52% 
+
+  Confusion matrices:
+    or_llama_70b  TP= 149  FP= 149  FN=   1  TN=   1
+
+  Per-mutation:
+  Metric                            or_llama_70b
+  Mutation Detection Rate                69.00% 
+  Total Mutations Injected                  571 
+  Total Mutations Detected                  394 
+  Total False Positives                    2787 
+
+  By difficulty:
+    SUBTLE:
+      Binary Recall                       100.00% 
+      Mutation Detection                   67.69% 
+    MEDIUM:
+      Binary Recall                       100.00% 
+      Mutation Detection                   61.49% 
+    OBVIOUS:
+      Binary Recall                       100.00% 
+      Mutation Detection                   77.89% 
+
+  By category (mutation detection rate):
+
+============================================================================
+END OF REPORT
+============================================================================

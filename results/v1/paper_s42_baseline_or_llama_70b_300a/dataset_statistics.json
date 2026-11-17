@@ -1,0 +1,43 @@
+{
+  "total_plans": 300,
+  "legal_plans": 150,
+  "illegal_plans": 150,
+  "illegal_ratio": 0.5,
+  "total_mutations_injected": 571,
+  "avg_violations_per_illegal_plan": 3.81,
+  "min_violations_per_plan": 1,
+  "max_violations_per_plan": 9,
+  "by_difficulty": {
+    "subtle": 50,
+    "medium": 50,
+    "obvious": 50
+  },
+  "by_split": {
+    "legal": 150,
+    "illegal_subtle": 50,
+    "illegal_medium": 50,
+    "illegal_obvious": 50
+  },
+  "mutations_by_category": {
+    "ventilation_light": 129,
+    "room_dimensions": 168,
+    "fire_safety_egress": 142,
+    "setbacks_far": 132
+  },
+  "mutations_by_rule": {
+    "FS-DOORWIDTH": 78,
+    "SF-COVERAGE": 66,
+    "SF-FAR": 66,
+    "VL-RATIO": 66,
+    "RD-RATIO": 50,
+    "FS-FRONTDOOR": 36,
+    "VL-BATH-WINDOW-AREA": 35,
+    "RD-BALCONY": 33,
+    "RD-AREA": 31,
+    "RD-WIDTH": 30,
+    "VL-BATH-WINDOW": 28,
+    "FS-FDWIDTH": 26,
+    "RD-HABITABLE": 24,
+    "FS-STAIRWIDTH": 2
+  }
+}

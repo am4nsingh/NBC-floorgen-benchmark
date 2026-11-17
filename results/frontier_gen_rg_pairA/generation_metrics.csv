@@ -1,3 +1,0 @@
-model,n_specs,parse_success_rate,schema_valid_rate,avg_compliance_rate,fully_compliant_rate,llm_errors
-or_llama_70b,200,0.995,0.995,0.9963,0.865,0
-or_gpt4o_mini,200,1.0,1.0,0.998,0.93,0

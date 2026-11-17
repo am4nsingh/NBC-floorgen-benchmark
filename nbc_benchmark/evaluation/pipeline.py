@@ -37,10 +37,16 @@ from nbc_benchmark.prompts.templates import (
     SYSTEM_PROMPT,
     build_violation_detection_prompt,
     build_decomposed_violation_prompt, DECOMPOSED_PROMPTS,
+    build_fewshot_decomposed_prompt, FEWSHOT_DECOMPOSED_PROMPTS,
+    build_intermediate_decomposed_prompt, INTERMEDIATE_PROMPTS,
 )
 # The "standard mode" prompts (build_prompt / build_combined_prompt) and
 # the per-category templates were removed 2026-05-02. The violation-
 # detection pipeline only uses the two prompts imported above.
+#
+# New strategies added for A1/A3 experimental expansions:
+#   - "fewshot_decomposed": 4-call with 3-shot examples (1 legal + 2 illegal)
+#   - "intermediate": 2-call decomposition (RD+VL, FS+SF)
 from nbc_benchmark.llm_clients.base import create_client, BaseLLMClient
 from nbc_benchmark.evaluation.scorer import (
     score_plan, aggregate_scores,
@@ -239,6 +245,157 @@ def _evaluate_decomposed(
 
 
 # =====================================================================
+# Few-shot decomposed helper (A3)
+# =====================================================================
+
+def _evaluate_fewshot_decomposed(
+    client: BaseLLMClient,
+    plan: Dict[str, Any],
+    categories: List[str],
+) -> Dict[str, Any]:
+    """
+    Same structure as _evaluate_decomposed but uses 3-shot prompts
+    (1 legal + 2 illegal examples per category) to improve specificity.
+    """
+    per_cat_responses: Dict[str, Any] = {}
+    merged_violations: List[Dict[str, Any]] = []
+    any_non_compliant = False
+    all_parsed_ok = True
+    total_elapsed = 0.0
+    raw_chunks: List[str] = []
+    first_error: Optional[str] = None
+
+    for cat in categories:
+        if cat not in FEWSHOT_DECOMPOSED_PROMPTS:
+            continue
+        prompt = build_fewshot_decomposed_prompt(plan, cat)
+        t0 = time.time()
+        resp = client.evaluate(SYSTEM_PROMPT, prompt)
+        total_elapsed += time.time() - t0
+
+        parsed = resp.get("parsed")
+        raw_chunks.append(f"[{cat}]\n{resp.get('raw', '')}")
+        per_cat_responses[cat] = resp
+
+        if parsed is None:
+            all_parsed_ok = False
+            if first_error is None:
+                first_error = f"{cat}: {resp.get('error', 'no parsed output')}"
+            continue
+
+        cat_violations = parsed.get("violations_found", []) or []
+        if not cat_violations and "checks" in parsed:
+            cat_violations = [
+                c for c in parsed["checks"] if not c.get("compliant", True)
+            ]
+        merged_violations.extend(cat_violations)
+
+        cat_compliant = parsed.get("overall_compliant")
+        if cat_compliant is None:
+            cat_compliant = len(cat_violations) == 0
+        if not cat_compliant:
+            any_non_compliant = True
+
+    overall_compliant = not any_non_compliant if all_parsed_ok or merged_violations else None
+    if not all_parsed_ok and not merged_violations and not any([
+        per_cat_responses[c].get("parsed") for c in per_cat_responses
+    ]):
+        merged_parsed = None
+    else:
+        merged_parsed = {
+            "overall_compliant": bool(overall_compliant) if overall_compliant is not None else False,
+            "violations_found": merged_violations,
+            "per_category": {
+                c: per_cat_responses[c].get("parsed") for c in per_cat_responses
+            },
+        }
+
+    return {
+        "raw": "\n\n".join(raw_chunks),
+        "parsed": merged_parsed,
+        "error": first_error,
+        "latency_s": round(total_elapsed, 2),
+        "decomposed": True,
+        "strategy": "fewshot_decomposed",
+        "per_category_raw": per_cat_responses,
+    }
+
+
+# =====================================================================
+# Intermediate 2-call decomposition helper (A1)
+# =====================================================================
+
+def _evaluate_intermediate(
+    client: BaseLLMClient,
+    plan: Dict[str, Any],
+) -> Dict[str, Any]:
+    """
+    Run two LLM calls: one for RD+VL rules, one for FS+SF rules.
+    Merge violations identically to _evaluate_decomposed.
+    """
+    per_group_responses: Dict[str, Any] = {}
+    merged_violations: List[Dict[str, Any]] = []
+    any_non_compliant = False
+    all_parsed_ok = True
+    total_elapsed = 0.0
+    raw_chunks: List[str] = []
+    first_error: Optional[str] = None
+
+    for group in INTERMEDIATE_PROMPTS:
+        prompt = build_intermediate_decomposed_prompt(plan, group)
+        t0 = time.time()
+        resp = client.evaluate(SYSTEM_PROMPT, prompt)
+        total_elapsed += time.time() - t0
+
+        parsed = resp.get("parsed")
+        raw_chunks.append(f"[{group}]\n{resp.get('raw', '')}")
+        per_group_responses[group] = resp
+
+        if parsed is None:
+            all_parsed_ok = False
+            if first_error is None:
+                first_error = f"{group}: {resp.get('error', 'no parsed output')}"
+            continue
+
+        grp_violations = parsed.get("violations_found", []) or []
+        if not grp_violations and "checks" in parsed:
+            grp_violations = [
+                c for c in parsed["checks"] if not c.get("compliant", True)
+            ]
+        merged_violations.extend(grp_violations)
+
+        grp_compliant = parsed.get("overall_compliant")
+        if grp_compliant is None:
+            grp_compliant = len(grp_violations) == 0
+        if not grp_compliant:
+            any_non_compliant = True
+
+    overall_compliant = not any_non_compliant if all_parsed_ok or merged_violations else None
+    if not all_parsed_ok and not merged_violations and not any([
+        per_group_responses[g].get("parsed") for g in per_group_responses
+    ]):
+        merged_parsed = None
+    else:
+        merged_parsed = {
+            "overall_compliant": bool(overall_compliant) if overall_compliant is not None else False,
+            "violations_found": merged_violations,
+            "per_group": {
+                g: per_group_responses[g].get("parsed") for g in per_group_responses
+            },
+        }
+
+    return {
+        "raw": "\n\n".join(raw_chunks),
+        "parsed": merged_parsed,
+        "error": first_error,
+        "latency_s": round(total_elapsed, 2),
+        "decomposed": True,
+        "strategy": "intermediate",
+        "per_group_raw": per_group_responses,
+    }
+
+
+# =====================================================================
 # Dataset loading (for pre-generated datasets)
 # =====================================================================
 
@@ -303,28 +460,26 @@ def run_benchmark(
     use_combined_prompt: bool = False,  # kept for backward-compat; ignored
     dataset_path: Optional[str] = None,
     decomposed: bool = False,
+    strategy: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Top-level benchmark entry point.
 
-    As of 2026-05-02 this benchmark is violation-detection-only. Two
-    prompting arms are supported:
+    As of 2026-05-02 this benchmark is violation-detection-only. Four
+    prompting strategies are supported:
 
-        decomposed=False  →  baseline (single all-at-once prompt)
-        decomposed=True   →  per-category decomposed prompts with
-                             worked examples
+        strategy="baseline"              →  single all-at-once prompt (1 call)
+        strategy="decomposed"            →  per-category 1-shot prompts (4 calls)
+        strategy="fewshot_decomposed"    →  per-category 3-shot prompts (4 calls)
+        strategy="intermediate"          →  2-group prompts RD+VL, FS+SF (2 calls)
 
-    The legacy "standard mode" path (per-category compliance scoring on
-    unmodified plans) was removed when its prompts were deleted. Calls
-    must go through violation detection — the dataset must contain the
-    legal/illegal split (config.enable_mutations is honoured but no
-    longer required, since we always go down the violation path).
+    Legacy: decomposed=True maps to strategy="decomposed" for backward compat.
     """
     config = config or DEFAULT_BENCHMARK
     if use_combined_prompt:
         logger.warning(
             "use_combined_prompt is ignored — pipeline is violation-only. "
-            "Pass decomposed=True for the decomposed prompting arm."
+            "Pass strategy='decomposed' for the decomposed prompting arm."
         )
     pkl_path = resplan_path or os.environ.get("RESPLAN_PKL_PATH", "")
     return run_violation_detection_benchmark(
@@ -332,6 +487,7 @@ def run_benchmark(
         resplan_path=pkl_path,
         dataset_path=dataset_path,
         decomposed=decomposed,
+        strategy=strategy,
     )
 
 
@@ -344,6 +500,7 @@ def run_violation_detection_benchmark(
     resplan_path: Optional[str] = None,
     dataset_path: Optional[str] = None,
     decomposed: bool = False,
+    strategy: Optional[str] = None,
     gated_rules: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """
@@ -359,12 +516,17 @@ def run_violation_detection_benchmark(
         dataset_path: Path to a pre-generated dataset JSON file.
                       When provided, skips plan loading and mutation entirely.
         decomposed: If True, run one LLM call per NBC category per plan
-                    (with category-specific few-shot). Per-category
-                    violations_found are merged and the plan is flagged
-                    illegal if ANY category reports a violation. Costs
-                    4x more tokens but usually lifts detection for small
-                    local models.
+                    (with category-specific 1-shot). Backward-compatible.
+        strategy: Explicit strategy name. Overrides `decomposed` if set.
+                  Values: "baseline", "decomposed", "fewshot_decomposed",
+                          "intermediate". Default: inferred from `decomposed`.
     """
+    # Resolve strategy from either the new `strategy` param or legacy `decomposed`
+    if strategy is None:
+        strategy = "decomposed" if decomposed else "baseline"
+    valid_strategies = {"baseline", "decomposed", "fewshot_decomposed", "intermediate"}
+    if strategy not in valid_strategies:
+        raise ValueError(f"Unknown strategy '{strategy}'. Choose from {valid_strategies}")
     config = config or DEFAULT_BENCHMARK
 
     # ── 1-2. Load or generate dataset ────────────────────────────────
@@ -501,7 +663,8 @@ def run_violation_detection_benchmark(
             "mutation_difficulty": config.mutation_difficulty,
             "min_violations": config.min_violations,
             "max_violations": config.max_violations,
-            "decomposed": decomposed,
+            "decomposed": strategy in ("decomposed", "fewshot_decomposed", "intermediate"),
+            "strategy": strategy,
             "gated_rules": effective_gated,
             "n_legal": config.n_legal if config.mutation_difficulty == "paper" else None,
             "n_subtle": config.n_subtle if config.mutation_difficulty == "paper" else None,
@@ -616,10 +779,14 @@ def run_violation_detection_benchmark(
                 entry["n_violations_injected"],
             )
 
-            # Send violation-detection prompt(s)
-            if decomposed:
+            # Send violation-detection prompt(s) based on strategy
+            if strategy == "decomposed":
                 response = _evaluate_decomposed(client, plan, config.categories)
-            else:
+            elif strategy == "fewshot_decomposed":
+                response = _evaluate_fewshot_decomposed(client, plan, config.categories)
+            elif strategy == "intermediate":
+                response = _evaluate_intermediate(client, plan)
+            else:  # "baseline"
                 prompt = build_violation_detection_prompt(plan)
                 t0 = time.time()
                 response = client.evaluate(SYSTEM_PROMPT, prompt)

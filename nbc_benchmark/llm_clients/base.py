@@ -249,22 +249,38 @@ class BaseLLMClient(ABC):
         try:
             parsed = json.loads(text)
         except json.JSONDecodeError as e:
-            # Truncation repair
-            repaired, note = _repair_truncated_json(text)
-            if repaired is not None:
+            # ── "Extra data" fix: model output valid JSON then appended
+            # commentary.  Use json.JSONDecoder to grab just the first
+            # complete object and ignore trailing text.
+            if "Extra data" in str(e):
                 try:
-                    parsed = json.loads(repaired)
+                    decoder = json.JSONDecoder()
+                    parsed, _end = decoder.raw_decode(text)
                     logger.info(
-                        "Recovered truncated JSON via repair (%s); "
-                        "scoring partial response.", note,
+                        "Recovered JSON with extra trailing data "
+                        "(stripped %d chars after position %d).",
+                        len(text) - _end, _end,
                     )
-                except json.JSONDecodeError as e2:
-                    error = (f"JSON parse error: {e} "
-                             f"(repair also failed: {e2})")
+                except json.JSONDecodeError:
+                    pass  # fall through to truncation repair
+
+            if parsed is None:
+                # Truncation repair
+                repaired, note = _repair_truncated_json(text)
+                if repaired is not None:
+                    try:
+                        parsed = json.loads(repaired)
+                        logger.info(
+                            "Recovered truncated JSON via repair (%s); "
+                            "scoring partial response.", note,
+                        )
+                    except json.JSONDecodeError as e2:
+                        error = (f"JSON parse error: {e} "
+                                 f"(repair also failed: {e2})")
+                        logger.warning("Could not parse LLM response as JSON: %s", error)
+                else:
+                    error = f"JSON parse error: {e}"
                     logger.warning("Could not parse LLM response as JSON: %s", error)
-            else:
-                error = f"JSON parse error: {e}"
-                logger.warning("Could not parse LLM response as JSON: %s", error)
 
         return {"raw": raw, "parsed": parsed, "error": error}
 
@@ -570,6 +586,8 @@ class OllamaClient(BaseLLMClient):
             "temperature": self._temperature,
             "num_ctx": self._num_ctx,
             "num_predict": self._num_predict,
+            "num_gpu": 99,  # force maximum GPU layer offload
+            "think": False,  # disable gemma4 thinking/reasoning mode
         }
         if self._seed is not None:
             options["seed"] = self._seed

@@ -157,18 +157,23 @@ LLM_CONFIGS: Dict[str, LLMConfig] = {
     "or_deepseek":     _openrouter("deepseek/deepseek-chat"),
     "or_deepseek_r1":  _openrouter("deepseek/deepseek-r1"),
     "or_qwen_72b":     _openrouter("qwen/qwen-2.5-72b-instruct"),
+    # ── Gemma 4 via OpenRouter (free tier — no cost) ──
+    "or_gemma4_free":  _openrouter("google/gemma-4-26b-a4b-it:free", rpm=10),
+    "or_gemma4_31b":   _openrouter("google/gemma-4-31b-it:free",     rpm=10),
+    # ── Gemma 4 via OpenRouter (paid — faster, higher rate limits) ──
+    "or_gemma4":       _openrouter("google/gemma-4-26b-a4b-it",      rpm=60),
 
     # ── Local models via Ollama (default small-to-mid-size) ──
     "llama3":    _ollama("llama3"),
     "llama3.1":  _ollama("llama3.1"),
     "qwen2.5":   _ollama("qwen2.5"),
-    "qwen3.5":     _ollama("qwen3.5"),
+    "qwen3.5":     _ollama("qwen3.5:latest"),
     "qwen3.5:7b":  _ollama("qwen3.5:7b"),
     "mistral":     _ollama("mistral"),
     "phi3":        _ollama("phi3"),
     "gemma2":      _ollama("gemma2"),
     "gemma3:4b":   _ollama("gemma3:4b"),
-    "gemma4":      _ollama("gemma4"),
+    "gemma4":      _ollama("gemma4:latest"),
     "gemma4:2b":   _ollama("gemma4:2b"),
     "gemma4:4b":   _ollama("gemma4:4b"),
     "gemma4:9b":   _ollama("gemma4:9b"),

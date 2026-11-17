@@ -1,6 +1,8 @@
 # NBC Floor Plan Benchmark
 
-Benchmarking LLMs (GPT-4o, Claude, Gemini) on their ability to evaluate residential floor plans against **India's National Building Code (NBC 2016)**, using the [ResPlan dataset](https://arxiv.org/abs/2508.14006) of 17,000 vector-graph floor plans.
+Benchmarking LLMs on their ability to check residential floor plans against **India's National Building Code (NBC 2016)**, using the [ResPlan dataset](https://arxiv.org/abs/2508.14006) of 17,000 vector-graph floor plans.
+
+This repository is the **v1** release: the benchmark code and summary results for 16 violation-detection runs on four models (Claude Haiku 4.5, DeepSeek-R1, Gemma-4-26B and Llama-3.3-70B). See [v1 Results](#v1-results-preliminary).
 
 Supports two evaluation modes:
 - **Standard mode** — score LLMs on identifying compliance/non-compliance of as-is plans
@@ -27,19 +29,20 @@ nbc_benchmark/
 └── utils/
     └── helpers.py             # Logging, timing, JSON utilities
 
-run_benchmark.py               # Main CLI (supports both standard + mutation modes)
+run_paper_benchmark.py         # Violation-detection runner used for the v1 results
+run_benchmark.py               # General CLI (standard + mutation modes)
 run_violation_benchmark.py     # Dedicated violation-detection runner
-run_ground_truth_only.py       # Generate ground truth without LLM calls
-preview_mutations.py           # Inspect mutated plans before running benchmark
+generate_dataset.py            # Pre-generate a legal/illegal dataset JSON from ResPlan
+results/v1/                    # Summary outputs of the 16 v1 runs
 ```
 
 ## NBC 2016 Checks Evaluated
 
 | Category | Key Rules | Source |
 |---|---|---|
-| **Room Dimensions** | Min area (9.5 m² habitable, 5.0 m² kitchen, 1.5 m² bathroom), min widths | Part 3, Clause 8 |
-| **Ventilation & Light** | Window opening ≥ 1/10 floor area, bathroom windows ≥ 0.37 m² | Part 3, Clause 9 |
-| **Fire Safety & Egress** | Front door presence, door widths ≥ 0.9 m, staircase widths | Part 4 |
+| **Room Dimensions** | Min area (9.5 m² habitable, 5.0 m² kitchen, 1.8 m² bathroom), min widths | Part 3, Clause 8 |
+| **Ventilation & Light** | Window opening ≥ 1/10 floor area, bathroom windows ≥ 0.3 m² | Part 3, Clause 9 |
+| **Fire Safety & Egress** | Front door presence, front-door width ≥ 1.0 m, interior door widths ≥ 0.9 m, staircase widths ≥ 1.0 m | Part 4 / Part 3 |
 | **Setbacks & FAR** | Ground coverage ≤ 75%, FAR limits | Part 3, Dev. Control |
 
 ## Quick Start
@@ -48,20 +51,20 @@ preview_mutations.py           # Inspect mutated plans before running benchmark
 # 1. Install dependencies
 pip install -r requirements.txt
 
-# 2. Set API keys
-export OPENAI_API_KEY="sk-..."
-export ANTHROPIC_API_KEY="sk-ant-..."
-export GOOGLE_API_KEY="AIza..."
+# 2. Set API keys (copy .env.example to .env and fill it in).
+#    The v1 runs use OpenRouter, so OPENROUTER_API_KEY is the one that matters.
+export OPENROUTER_API_KEY="sk-or-..."
+export RESPLAN_PKL_PATH="/path/to/ResPlan.pkl"
 
-# 3. Preview ground truth (no API calls needed)
-python run_ground_truth_only.py --pkl /path/to/ResPlan.pkl --sample 10 --verbose
+# 3. Violation-detection run, as used for the v1 results
+#    (strategies: baseline, decomposed, fewshot_decomposed)
+python run_paper_benchmark.py --pkl /path/to/ResPlan.pkl --seed 42     --llms or_deepseek_r1 --strategy baseline --tag my_run
 
-# 4. Standard benchmark
+# 4. Standard benchmark (compliance checking of unmodified plans)
 python run_benchmark.py --pkl /path/to/ResPlan.pkl --sample 100 --tag run_001
-
-# 5. Violation-detection benchmark (mixed legal + illegal plans)
-python run_benchmark.py --pkl /path/to/ResPlan.pkl --sample 200 --mutations --tag viol_001
 ```
+
+ResPlan itself is not included; download it from the [ResPlan repository](https://github.com/m-agour/ResPlan). The datasets used for the v1 runs are not included either.
 
 ## Violation-Detection Mode
 
@@ -86,9 +89,6 @@ The mutation engine takes valid floor plans and deliberately injects NBC violati
 ### Usage examples
 
 ```bash
-# Preview mutations without calling LLMs
-python preview_mutations.py --pkl /path/to/ResPlan.pkl --sample 20 --verbose
-
 # 50/50 legal-illegal split, medium difficulty
 python run_benchmark.py --pkl /path/to/ResPlan.pkl --mutations --sample 200
 
@@ -185,7 +185,6 @@ nbc_benchmark/generation/
 └── pipeline.py      # Batch orchestration + aggregate metrics
 
 run_generation.py    # CLI (mirrors run_benchmark.py)
-test_generation_smoketest.py  # End-to-end smoke test (14 tests, no API calls)
 ```
 
 ### Quick start (generation)
@@ -228,9 +227,6 @@ python run_generation.py --llms llama3.1 --sample 5 --tag gen_llama_test
 
 # Skip preflight (useful if you don't have a local Ollama server)
 python run_generation.py --llms claude --no-preflight --sample 5 --tag gen_nop
-
-# Smoke-test the pipeline (no API calls, 14 tests with stub LLM)
-python test_generation_smoketest.py
 ```
 
 ### Generation outputs
@@ -254,7 +250,7 @@ Each run writes `results/<tag>/`:
 
 ### Experiment knobs (orthogonal to prompt style)
 
-| Flag | What it does | Why it matters for the paper |
+| Flag | What it does | Why it matters |
 |---|---|---|
 | `--iterative --max-rounds N` | Verifier-in-the-loop correction | Measures fix-rate / regression-rate / convergence |
 | `--best-of N` | Sample N plans per spec, keep the one with the highest compliance | Shows the ceiling if you're willing to pay N× inference |
@@ -273,6 +269,32 @@ With `--best-of N`: adds per-candidate compliance distribution and the index of 
 With `--two-stage`: adds `stage2_filled` (which keys the deterministic filler owned).
 
 Iterative (adds): fix rate (violations fixed round N→N+1), regression rate (rules that passed N but fail N+1), rounds-to-convergence, per-round compliance curve.
+
+## Repository Notes
+
+- **Gemma run-directory naming:** the `results/v1/paper_*_gemma4_27b` directories are historical names; the model actually evaluated is `google/gemma-4-26b-a4b-it` (26B) via OpenRouter, as configured under `or_gemma4` in `nbc_benchmark/config.py`.
+- **Generation-mode scripts:** `rescore_results.py` and `compare_rule_impact.py` belong to the plan-*generation* benchmark (Generation Mode above), not to the violation-detection benchmark that produced `results/v1/`.
+
+## v1 Results (preliminary)
+
+Summary outputs of the 16 v1 violation-detection runs are in [`results/v1/`](results/v1/). Each run covers 300 plans (150 legal, 150 illegal) and was made through OpenRouter in May 2026. Every run folder holds the text report, the metrics CSV, the dataset statistics and two charts. Per-plan data, ground truth and raw model responses are not included.
+
+| Model (seed 42) | Strategy | Binary accuracy | Specificity |
+|---|---|---|---|
+| DeepSeek-R1 | baseline / decomposed / few-shot decomposed | 97.0% / 88.3% / 93.0% | 94.0% / 76.7% / 86.0% |
+| Gemma-4-26B | baseline / decomposed / few-shot decomposed | 56.7% / 56.3% / 82.3% | 14.0% / 12.7% / 64.7% |
+| Llama-3.3-70B | baseline / decomposed / few-shot decomposed | 50.0% / 51.3% / 55.0% | 0.7% / 2.7% / 10.0% |
+| Claude Haiku | baseline / decomposed / few-shot decomposed | 50.7% / 51.0% / 52.3% | 1.3% / 2.0% / 4.7% |
+
+Claude Haiku was also run on seeds 0 and 1 with the baseline and decomposed strategies; results stay within about ±1 point.
+
+**Caveats.** These are preliminary v1 results.
+- The per-mutation detection rates in the reports use v1's lenient violation matching, which a later audit found inflates detection. The plan-level accuracy and specificity above don't depend on that matching.
+- No confidence intervals are reported, and three of the four models have a single seed.
+- SF-COVERAGE, SF-FAR and VL-RATIO are not scored.
+- The Llama-3.3-70B baseline run (`_300a`) was extracted after the fact, and its report is missing the sample-size and model fields.
+
+Models (OpenRouter IDs): `anthropic/claude-haiku-4.5`, `deepseek/deepseek-r1`, `google/gemma-4-26b-a4b-it`, `meta-llama/llama-3.3-70b-instruct`.
 
 ## License
 

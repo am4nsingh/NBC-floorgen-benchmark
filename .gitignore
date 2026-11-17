@@ -70,7 +70,8 @@ Thumbs.db
 outdated results/
 resplan/
 nbc_benchmark/results/
-nbc_benchmark/data/
+nbc_benchmark/data/*
+!nbc_benchmark/data/*.py
 paper_artifacts/
 twitter_thread_images/
 
@@ -121,3 +122,44 @@ latex/acl.zip
 Thumbs.db
 desktop.ini
 .git.backup/
+
+# --- Paper-run artefacts (2026-07-09): hashed in ARTIFACT_MANIFEST_SHA256.txt,
+# kept out of git for size; host archival copies externally (DOI) for release ---
+results/*
+!results/v1/
+archive/
+resplan/
+datasets/ResPlan/
+datasets/*.json
+!datasets/index_map_seed*.json
+*.pdf
+*.docx
+~$*
+twitter_thread_images/
+
+# --- Markdown: keep only the top-level README ---
+*.md
+!/README.md
+
+# --- v1 results: summaries only (per-plan data, ground truth and raw model
+#     responses are ResPlan-derived / large and stay local) ---
+results/**/dataset.json
+results/**/dataset_manifest.json
+results/**/ground_truth.json
+results/**/run_history.json
+results/**/results.json
+results/**/*.bak
+
+# --- No paper material: LaTeX sources, bibliographies, as-submitted copies,
+#     and the paper-number verification tooling ---
+ARR 2026/
+CAISc 2026/
+audit_fix/
+anthology.bib.txt
+*.tex
+*.bib
+*.bst
+*.sty
+
+# --- stray empty README stub (README.md is the real one) ---
+/README

@@ -28,13 +28,18 @@ from collections import defaultdict
 #                 built-up geometry; plot area is proxied by
 #                 total_carpet_area_sqm which inflates coverage).
 #   SF-FAR      — the evaluator computes FAR as a single-floor coverage
-#                 proxy (built-up area / total_carpet_area_sqm), which is
-#                 numerically identical to SF-COVERAGE and always < 1.0 for
-#                 any single-storey plan. All 61 SF-FAR mutations in the
-#                 dataset co-occur with SF-COVERAGE mutations and inflate
-#                 the injected value to 2.5–4.6 (implying 3–5 storeys).
-#                 The proxy value is never observable in the floor-plan
-#                 JSON, so LLMs cannot fairly evaluate it.
+#                 proxy (inner area / land area, see loader._compute_coverage_far),
+#                 which is numerically identical to SF-COVERAGE on unmutated
+#                 plans and always < 1.0 for any single-storey plan. SF-FAR
+#                 mutations always co-occur with SF-COVERAGE mutations
+#                 (66/66 at seed 42) and inflate the injected value above 2.5.
+#                 The (possibly mutated) proxy value IS shown to models in
+#                 the compact prompt JSON (coverage_far.far), so the rule is
+#                 technically observable; it is gated because the proxy is a
+#                 duplicate of SF-COVERAGE rather than an independent FAR
+#                 construct, and plot data needed for a real FAR is absent.
+#                 (Comment corrected 2026-07-05; an earlier version wrongly
+#                 claimed the value was never observable in the prompt.)
 # All three rules fire `compliant: False` on the vast majority of legal
 # plans in the generated benchmark. Gating them at scoring time lets us
 # keep the rules in the evaluator output (useful for diagnostics) while
@@ -164,8 +169,16 @@ def _normalise_rule_id(rule_id: str, category: str = "", target: str = "",
                 t = float(threshold)
                 if t == 1:
                     return "FS-FRONTDOOR"  # presence check (threshold=1)
+                    # NOTE (2026-07-05): the engine's FS-FDWIDTH threshold is
+                    # now 1.0 m, so a front-door WIDTH flag citing t=1.0 is
+                    # normalised to FS-FRONTDOOR by the branch above. This
+                    # ambiguity (presence vs width, both t=1) predates the
+                    # 0.9->1.0 threshold change and is left as-run to preserve
+                    # the scoring provenance of the published results; measured
+                    # impact on the shipped runs is nil (rule_id/keyword
+                    # matching in steps 1-3 resolves these flags first).
                 elif t <= 1.0:
-                    return "FS-FDWIDTH"    # width check (threshold=0.9)
+                    return "FS-FDWIDTH"    # width check (t below the 1.0 m minimum)
             except (ValueError, TypeError):
                 pass
         return "FS-FRONTDOOR"
@@ -180,6 +193,15 @@ def _normalise_rule_id(rule_id: str, category: str = "", target: str = "",
         return "SF-FAR"
 
     # 5. Use threshold to disambiguate room checks
+    # STALENESS NOTE (2026-07-05, behaviour unchanged to preserve the scoring
+    # provenance of the published runs): this table predates the 0.9->1.0
+    # front-door/stair threshold change — t=1.0 maps to RD-WIDTH although it
+    # is now also the FS-FDWIDTH/FS-STAIRWIDTH minimum, 1.5 remains in the
+    # area tuple although the bathroom minimum is 1.8 (and 1.8 is shadowed by
+    # the width tuple checked first). Measured impact on the shipped runs is
+    # nil: across all 16 runs this step renamed exactly one violation
+    # (a keyword match handled it), because the prompts dictate exact rule
+    # IDs so steps 1-3 resolve essentially every flag.
     if threshold is not None:
         try:
             t = float(threshold)
@@ -227,13 +249,21 @@ def _normalise_target(target: str) -> str:
     Normalise LLM target strings to match ground-truth format.
 
     Handles:
-      "Bedroom 1"    → "bedroom_0"  (1-indexed → 0-indexed)
+      "Bedroom 1"    → "bedroom_1"  (space becomes underscore; the resulting
+                                     type_digit form is kept AS-IS — no
+                                     1-indexed conversion happens on this
+                                     path; room-type-prefix fallbacks in the
+                                     callers absorb any index mismatch)
       "bedroom_0"    → "bedroom_0"  (already correct)
       "Kitchen"      → "kitchen_0"  (no index → 0)
-      "Bathroom 2"   → "bathroom_1" (1-indexed → 0-indexed)
+      "bathroom2"    → "bathroom_1" (no separator: assumed 1-indexed,
+                                     converted to 0-indexed)
       "front door"   → "front_door"
       "Ground Coverage" → "ground_coverage"
       "plan"         → "plan"
+
+    (Docstring corrected 2026-07-05: an earlier version claimed "Bedroom 1"
+    was converted to "bedroom_0", which the code has never done.)
     """
     if target is None:
         return ""
@@ -537,8 +567,8 @@ def score_violation_detection(
                              (possibly mutated) plan
         gated_rules: optional iterable of rule IDs to exclude from the
                      "mutation-only" scoring path (Route 2). Defaults to
-                     DEFAULT_GATED_RULES (VL-RATIO, SF-COVERAGE) — the
-                     rules that cannot be fairly evaluated on ResPlan
+                     DEFAULT_GATED_RULES (VL-RATIO, SF-COVERAGE, SF-FAR) —
+                     the rules that cannot be fairly evaluated on ResPlan
                      source data. The output dict includes both the
                      legacy fields (all rules) and new `gated_*` /
                      `mutation_only_*` fields that exclude these rules
