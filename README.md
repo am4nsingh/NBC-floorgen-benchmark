@@ -296,6 +296,6 @@ Claude Haiku was also run on seeds 0 and 1 with the baseline and decomposed stra
 
 Models (OpenRouter IDs): `anthropic/claude-haiku-4.5`, `deepseek/deepseek-r1`, `google/gemma-4-26b-a4b-it`, `meta-llama/llama-3.3-70b-instruct`.
 
-## License
+## Dataset license
 
-Benchmark code: MIT. ResPlan dataset has its own license — see the [ResPlan repository](https://github.com/m-agour/ResPlan).
+The ResPlan dataset has its own license; see the [ResPlan repository](https://github.com/m-agour/ResPlan).
