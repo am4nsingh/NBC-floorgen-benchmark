@@ -1,2 +1,0 @@
-llm,binary_accuracy,precision,true_positive_rate_recall,true_negative_rate_specificity,false_positive_rate,f1_score,mutation_detection_rate,parse_success_rate,total_false_positives,mo_binary_accuracy,mo_precision,mo_true_positive_rate_recall,mo_true_negative_rate_specificity,mo_false_positive_rate,mo_f1_score,mo_mutation_detection_rate,mo_total_false_positives
-or_llama_70b,0.5,0.5,0.9933,0.0067,0.9933,0.6652,0.69,0.9933,2787,0.5,0.5,0.9933,0.0067,0.9933,0.6652,0.7721,2695

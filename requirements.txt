@@ -1,12 +1,4 @@
 # Core dependencies
-#
-# NOTE (2026-07-05): these are lower-bound constraints; exact package versions
-# were not recorded when the paper benchmark runs were executed, so the run
-# environment cannot be pinned retroactively. Scoring itself is pure standard
-# library (json/re/random) and is deterministic across these versions — the
-# published per-plan scores re-derive exactly (see VERIFICATION_LEDGER.md).
-# The environment used for the 2026-07-05 verification/regeneration session
-# is frozen in audit_fix/verification_env_freeze.txt.
 shapely>=2.0
 geopandas>=0.14
 matplotlib>=3.8

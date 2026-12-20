@@ -2,7 +2,7 @@
 """
 run_generation.py — CLI entry point for NBC floor plan *generation*.
 
-Mirrors the style of run_benchmark.py. Generates floor plans (as JSON matching
+Generates floor plans (as JSON matching
 the nbc_rules schema) using one or more LLMs, verifies each with the existing
 compliance engine, and writes results to results/<run_tag>/.
 

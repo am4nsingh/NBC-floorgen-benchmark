@@ -11,7 +11,7 @@ No model is called. For each run this script:
      rule_groups.csv and rule_group_tests.csv.
 
 Usage:
-    python rescore_violation_runs.py --source <dir with paper_* runs> \
+    python scripts/rescore_violation_runs.py --source <dir with paper_* runs> \
         --output results/v1_rescored
 """
 import argparse
@@ -19,17 +19,20 @@ import csv
 import json
 import math
 import random
+import sys
 from pathlib import Path
 
-from nbc_benchmark.evaluation.report import (
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from nbc_benchmark.evaluation.report import (  # noqa: E402
     export_violation_detection_csv, generate_violation_detection_report,
     plot_difficulty_comparison, plot_violation_detection_chart,
 )
-from nbc_benchmark.evaluation.scorer import (
+from nbc_benchmark.evaluation.scorer import (  # noqa: E402
     RULE_GROUPS, aggregate_violation_detection, score_rule_group,
     score_violation_detection,
 )
-from nbc_benchmark.llm_clients.base import _last_answer_object
+from nbc_benchmark.llm_clients.base import _last_answer_object  # noqa: E402
 
 STRATEGIES = ("baseline", "decomposed", "fewshot_decomposed")
 # The three groups, then sensitivity checks.

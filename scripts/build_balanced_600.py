@@ -36,7 +36,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "datasets" / "local_600_balanced.json"
 
 # Target counts
@@ -90,8 +90,8 @@ def passes_llm_robust_filter(plan: dict) -> bool:
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python build_balanced_600.py <source_json> [--seed N] [--output path]")
-        print("Example: python build_balanced_600.py datasets/paper_1100.json")
+        print("Usage: python scripts/build_balanced_600.py <source_json> [--seed N] [--output path]")
+        print("Example: python scripts/build_balanced_600.py datasets/paper_1100.json")
         sys.exit(1)
 
     src_path = Path(sys.argv[1])

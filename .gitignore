@@ -123,16 +123,14 @@ Thumbs.db
 desktop.ini
 .git.backup/
 
-# --- Paper-run artefacts (2026-07-09): hashed in ARTIFACT_MANIFEST_SHA256.txt,
+# --- Paper-run artefacts (2026-07-09): kept locally,
 # kept out of git for size; host archival copies externally (DOI) for release ---
 results/*
-!results/v1/
 !results/v1_rescored/
 archive/
 resplan/
 datasets/ResPlan/
 datasets/*.json
-!datasets/index_map_seed*.json
 *.pdf
 *.docx
 ~$*

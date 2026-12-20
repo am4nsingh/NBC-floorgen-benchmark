@@ -10,10 +10,10 @@ checkpoint can be filtered to either subset without re-running.
 
 Usage:
     # Split all three seeds
-    python split_dataset.py --dataset-dir datasets/
+    python scripts/split_dataset.py --dataset-dir datasets/
 
     # Split a single seed
-    python split_dataset.py --dataset-dir datasets/ --seeds 42
+    python scripts/split_dataset.py --dataset-dir datasets/ --seeds 42
 
 Output (per seed):
     datasets/local_300a_balanced_seed{S}.json   — subset A (run now)

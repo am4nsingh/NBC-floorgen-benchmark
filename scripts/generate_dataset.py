@@ -6,10 +6,10 @@ Generates the paper dataset and saves it to a JSON file.  Subsequent benchmark
 runs can load this file with --dataset, skipping all regeneration.
 
 Usage:
-    python generate_dataset.py --pkl path/to/ResPlan.pkl
-    python generate_dataset.py --pkl path/to/ResPlan.pkl \
+    python scripts/generate_dataset.py --pkl path/to/ResPlan.pkl
+    python scripts/generate_dataset.py --pkl path/to/ResPlan.pkl \
         --n-legal 500 --n-subtle 200 --n-medium 200 --n-obvious 200
-    python generate_dataset.py --pkl path/to/ResPlan.pkl \
+    python scripts/generate_dataset.py --pkl path/to/ResPlan.pkl \
         --output datasets/my_dataset.json
 """
 
@@ -21,7 +21,7 @@ from pathlib import Path
 from datetime import datetime
 from typing import Tuple
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from nbc_benchmark.data.loader import prepare_benchmark_data
 from nbc_benchmark.data.mutator import (
@@ -204,7 +204,7 @@ def audit_zombies(mixed_dataset):
     return zombies
 
 
-DATASETS_DIR = Path(__file__).parent / "datasets"
+DATASETS_DIR = Path(__file__).resolve().parent.parent / "datasets"
 
 
 def main():
@@ -366,7 +366,7 @@ def main():
     print(f"  Illegal  : {n_illegal} ({total_mutations} mutations)")
     print()
     print("  To run the benchmark with this dataset:")
-    print(f"    python run_benchmark.py --dataset \"{output_path}\" --llms llama3")
+    print(f"    python run_paper_benchmark.py --dataset \"{output_path}\"")
     print("=" * 60)
 
 

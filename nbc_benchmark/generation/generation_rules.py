@@ -18,7 +18,7 @@ Architecture (Method 1 — segregation by composition):
       by generation/validator.py).
 
 The violation detection pipeline (mutator, scorer, pipeline.py,
-run_violation_benchmark.py) continues to import from nbc_rules.rules
+run_paper_benchmark.py) continues to import from nbc_rules.rules
 unchanged.
 
 Field naming: generation prompts use ``depth_m`` for the second

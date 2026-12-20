@@ -75,9 +75,13 @@ Download ResPlan from the [ResPlan repository](https://github.com/m-agour/ResPla
 pip install -r requirements.txt
 export OPENROUTER_API_KEY="your-key"    # PowerShell: $env:OPENROUTER_API_KEY="your-key"
 
-python run_paper_benchmark.py --pkl /path/to/ResPlan.pkl --seed 42 \
-    --n-legal 150 --n-subtle 50 --n-medium 50 --n-obvious 50 \
-    --llms or_deepseek_r1 --strategy baseline --tag my_run
+# 1. Build a 300-plan dataset
+python scripts/generate_dataset.py --pkl /path/to/ResPlan.pkl --seed 42 --n-legal 1200 --n-subtle 200 --n-medium 200 --n-obvious 200 --output datasets/pool.json
+python scripts/build_balanced_600.py datasets/pool.json --seed 42 --output datasets/local_600_balanced_seed42.json
+python scripts/split_dataset.py --dataset-dir datasets --seeds 42
+
+# 2. Run a model on it
+python run_paper_benchmark.py --dataset datasets/local_300a_balanced_seed42.json --llms or_deepseek_r1 --strategy baseline --tag my_run
 ```
 
 Strategies: `baseline`, `decomposed`, `fewshot_decomposed`. Models are set in `nbc_benchmark/config.py`.
@@ -94,10 +98,11 @@ nbc_benchmark/
   llm_clients/   Model APIs
   evaluation/    Scoring and reports
   generation/    Experimental: LLMs design plans instead of checking them
-results/
-  v1_rescored/   Current results
-  v1/            Older results, replaced by v1_rescored
+scripts/         Build datasets and re-score saved runs
+results/         Scores, reports and charts for the 16 runs
 tests/           Scorer tests
+run_paper_benchmark.py   Run the benchmark
+run_generation.py        Run the experimental generation mode
 ```
 
 ## Data license
