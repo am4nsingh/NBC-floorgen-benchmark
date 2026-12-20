@@ -397,6 +397,27 @@ def _render_metric_block(
     return out
 
 
+def _render_strict_block(llm_data: dict, llm_names: list, w: int) -> list:
+    """Per-violation metrics that require the exact rule and target."""
+    out = ["─" * w, "STRICT PER-VIOLATION METRICS (exact rule + target)", "─" * w,
+           f"{'Metric':<35}" + "".join(f"{n:>13}" for n in llm_names)]
+    for label, key in [
+        ("Precision", "precision"), ("Recall", "recall"), ("F1 Score", "f1_score"),
+        ("Plans matched exactly", "exact_match_rate"),
+        ("Injected violations detected", "mutation_detection_rate"),
+        ("Entries marked compliant (ignored)", "self_negated_entries"),
+        ("Diagnostic: value-checked acc.*", "diagnostic_value_checked_accuracy"),
+    ]:
+        row = f"{label:<35}"
+        for name in llm_names:
+            val = llm_data[name].get("violation_detection", {}).get("strict", {}).get(key, 0)
+            row += f"{val:>12.2%} " if isinstance(val, float) else f"{val:>12} "
+        out.append(row)
+    out += ["  * Plan accuracy if code compared the model's cited value and threshold.",
+            "    It corrects model mistakes; do not report it as model accuracy.", ""]
+    return out
+
+
 def generate_violation_detection_report(results: dict) -> str:
     """Generate a text report for the violation-detection benchmark.
 
@@ -459,6 +480,8 @@ def generate_violation_detection_report(results: dict) -> str:
             "MUTATION-ONLY METRICS (primary)",
             llm_data, llm_names, categories, path_key="mutation_only", w=w,
         ))
+        if "strict" in first_vd:
+            lines.extend(_render_strict_block(llm_data, llm_names, w))
         lines.extend([
             "SUPPLEMENTARY — LEGACY SCORING (all rules)",
             (
@@ -507,6 +530,11 @@ def export_violation_detection_csv(results: dict, output_path: str):
         "true_negative_rate_specificity", "false_positive_rate",
         "f1_score", "mutation_detection_rate", "total_false_positives",
     ]
+    strict_metrics = [
+        "precision", "recall", "f1_score", "exact_match_rate",
+        "mutation_detection_rate", "self_negated_entries",
+        "diagnostic_value_checked_accuracy",
+    ]
 
     rows = []
     for name in llm_names:
@@ -517,9 +545,13 @@ def export_violation_detection_csv(results: dict, output_path: str):
         mo = vd.get("mutation_only", {}) or {}
         for m in mo_metrics:
             row[f"mo_{m}"] = mo.get(m, 0.0)
+        strict = vd.get("strict", {}) or {}
+        for m in strict_metrics:
+            row[f"strict_{m}"] = strict.get(m, "")
         rows.append(row)
 
-    fieldnames = ["llm"] + legacy_metrics + [f"mo_{m}" for m in mo_metrics]
+    fieldnames = (["llm"] + legacy_metrics + [f"mo_{m}" for m in mo_metrics]
+                  + [f"strict_{m}" for m in strict_metrics])
     with open(output_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
@@ -557,6 +589,7 @@ def plot_violation_detection_chart(results: dict, output_path: str):
 
     for i, name in enumerate(llm_names):
         vd = llm_data[name].get("violation_detection", {})
+        vd = vd.get("mutation_only", vd)  # in-scope rules when available
         values = [vd.get(k, 0.0) for k in metrics.values()]
         bars = ax.bar(
             x + i * width - (len(llm_names) - 1) * width / 2,
@@ -606,7 +639,7 @@ def plot_difficulty_comparison(results: dict, output_path: str):
 
     for i, name in enumerate(llm_names):
         vd = llm_data[name].get("violation_detection", {})
-        bd = vd.get("by_difficulty", {})
+        bd = vd.get("mutation_only", vd).get("by_difficulty", {})
         rates = [bd.get(d, {}).get("mutation_detection_rate", 0.0) for d in diffs]
         ax.plot(diffs, rates, "o-", label=name, color=colors[i % len(colors)],
                 linewidth=2, markersize=8)

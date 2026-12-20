@@ -47,6 +47,31 @@ def _close_open_brackets(s: str) -> str:
     return s + "".join(closer[c] for c in reversed(stack))
 
 
+def _last_answer_object(text: str) -> Optional[Dict[str, Any]]:
+    """Return the last complete answer object in `text`, or None.
+
+    Models sometimes print an answer, notice a mistake, and print a corrected
+    one. The last object is the model's final answer. Falls back to the first
+    complete object if none has a `violations_found` or `checks` key.
+    """
+    decoder = json.JSONDecoder()
+    first, last, pos = None, None, 0
+    while True:
+        pos = text.find("{", pos)
+        if pos < 0:
+            return last if last is not None else first
+        try:
+            obj, end = decoder.raw_decode(text, pos)
+        except json.JSONDecodeError:
+            pos += 1
+            continue
+        if first is None:
+            first = obj
+        if "violations_found" in obj or "checks" in obj:
+            last = obj
+        pos = end
+
+
 def _repair_truncated_json(text: str) -> "tuple[Optional[str], str]":
     """Best-effort repair for JSON cut off mid-token by an LLM.
 
@@ -249,20 +274,13 @@ class BaseLLMClient(ABC):
         try:
             parsed = json.loads(text)
         except json.JSONDecodeError as e:
-            # ── "Extra data" fix: model output valid JSON then appended
-            # commentary.  Use json.JSONDecoder to grab just the first
-            # complete object and ignore trailing text.
+            # ── "Extra data": valid JSON followed by commentary and
+            # sometimes a corrected answer. Keep the final answer.
             if "Extra data" in str(e):
-                try:
-                    decoder = json.JSONDecoder()
-                    parsed, _end = decoder.raw_decode(text)
-                    logger.info(
-                        "Recovered JSON with extra trailing data "
-                        "(stripped %d chars after position %d).",
-                        len(text) - _end, _end,
-                    )
-                except json.JSONDecodeError:
-                    pass  # fall through to truncation repair
+                parsed = _last_answer_object(text)
+                if parsed is not None:
+                    logger.info("Recovered final JSON answer from a response "
+                                "with extra trailing data.")
 
             if parsed is None:
                 # Truncation repair

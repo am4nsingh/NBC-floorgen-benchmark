@@ -127,6 +127,7 @@ desktop.ini
 # kept out of git for size; host archival copies externally (DOI) for release ---
 results/*
 !results/v1/
+!results/v1_rescored/
 archive/
 resplan/
 datasets/ResPlan/

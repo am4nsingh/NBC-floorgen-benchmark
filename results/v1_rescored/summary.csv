@@ -1,0 +1,17 @@
+run,model,strategy,seed,n_plans,unparsed,original_accuracy,original_specificity,accuracy,accuracy_ci_low,accuracy_ci_high,specificity,specificity_ci_low,specificity_ci_high,recall,strict_precision,strict_recall,strict_f1,strict_exact_match_rate,strict_injected_detection,self_negated_entries_ignored,final_answer_accuracy,final_answer_strict_f1,diagnostic_value_checked_accuracy
+paper_s0_baseline_or_claude_haiku,claude_haiku,baseline,0,300,0,0.5,0.0,0.5833,0.5533,0.6167,0.1733,0.1133,0.2333,0.9933,0.5882,0.8537,0.6965,0.1933,0.8786,1206,0.6033,0.7016,0.9833
+paper_s0_decomposed_or_claude_haiku,claude_haiku,decomposed,0,300,0,0.5167,0.0333,0.8367,0.7967,0.8733,0.6733,0.5933,0.7467,1.0,0.7299,0.8928,0.8032,0.4667,0.9225,1409,0.8567,0.8318,0.98
+paper_s1_baseline_or_claude_haiku,claude_haiku,baseline,1,300,0,0.5033,0.0067,0.5833,0.5533,0.6133,0.1667,0.1067,0.2267,1.0,0.6306,0.8701,0.7312,0.1967,0.8807,1229,0.59,0.7327,0.9833
+paper_s1_decomposed_or_claude_haiku,claude_haiku,decomposed,1,300,0,0.5133,0.0267,0.8467,0.8067,0.8833,0.6933,0.6133,0.7667,1.0,0.7419,0.8946,0.8111,0.48,0.9315,1454,0.8733,0.842,0.9733
+paper_s42_baseline_or_claude_haiku,claude_haiku,baseline,42,300,0,0.5067,0.0133,0.5933,0.5633,0.6233,0.1867,0.1267,0.2467,1.0,0.5711,0.8752,0.6911,0.1833,0.8901,1121,0.6133,0.6966,0.9733
+paper_s42_baseline_or_deepseek_r1,deepseek_r1,baseline,42,300,0,0.97,0.94,0.9767,0.96,0.9933,0.9533,0.92,0.9867,1.0,0.8416,0.9668,0.8999,0.89,0.9732,127,0.9767,0.8999,0.9967
+paper_s42_baseline_or_gemma4_27b,gemma4_27b,baseline,42,300,0,0.5667,0.14,0.63,0.5967,0.6667,0.2667,0.2,0.34,0.9933,0.7155,0.8752,0.7873,0.24,0.8311,102,0.63,0.7873,0.95
+paper_s42_baseline_or_llama_70b_300a,llama_70b,baseline,42,300,2,0.5,0.0067,0.5467,0.5233,0.5733,0.1,0.0533,0.1533,0.9933,0.4611,0.7238,0.5633,0.14,0.7185,2370,0.5467,0.5633,0.9633
+paper_s42_decomposed_or_claude_haiku,claude_haiku,decomposed,42,300,0,0.51,0.02,0.86,0.8233,0.8933,0.72,0.6467,0.7867,1.0,0.7175,0.8871,0.7933,0.4933,0.9142,1363,0.89,0.8222,0.98
+paper_s42_decomposed_or_deepseek_r1,deepseek_r1,decomposed,42,300,0,0.8833,0.7667,0.9333,0.9067,0.96,0.8667,0.8133,0.92,1.0,0.8917,0.9841,0.9356,0.8367,0.9839,192,0.9333,0.9356,0.9967
+paper_s42_decomposed_or_gemma4_27b,gemma4_27b,decomposed,42,300,0,0.5633,0.1267,0.8567,0.82,0.89,0.7133,0.64,0.78,1.0,0.9004,0.9721,0.9349,0.6967,0.9651,273,0.8567,0.9349,0.9767
+paper_s42_decomposed_or_llama_70b,llama_70b,decomposed,42,300,0,0.5133,0.0267,0.59,0.56,0.62,0.18,0.12,0.24,1.0,0.4649,0.8446,0.5997,0.1667,0.9223,2474,0.59,0.5997,0.94
+paper_s42_fewshot_decomposed_or_claude_haiku,claude_haiku,fewshot_decomposed,42,300,0,0.5233,0.0467,0.84,0.8033,0.8767,0.68,0.6067,0.7533,1.0,0.7807,0.8792,0.827,0.4667,0.9142,1066,0.87,0.8575,0.8833
+paper_s42_fewshot_decomposed_or_deepseek_r1,deepseek_r1,fewshot_decomposed,42,300,0,0.93,0.86,0.94,0.9133,0.9633,0.88,0.8267,0.9267,1.0,0.9339,0.9947,0.9633,0.8967,0.9946,58,0.94,0.9633,0.99
+paper_s42_fewshot_decomposed_or_gemma4_27b,gemma4_27b,fewshot_decomposed,42,300,0,0.8233,0.6467,0.8767,0.8433,0.91,0.7533,0.6867,0.82,1.0,0.8825,0.9774,0.9275,0.6733,0.9705,73,0.8767,0.9275,0.99
+paper_s42_fewshot_decomposed_or_llama_70b,llama_70b,fewshot_decomposed,42,300,0,0.55,0.1,0.6333,0.5967,0.67,0.2667,0.1933,0.34,1.0,0.5423,0.842,0.6597,0.2433,0.9357,1878,0.6333,0.6597,0.9433

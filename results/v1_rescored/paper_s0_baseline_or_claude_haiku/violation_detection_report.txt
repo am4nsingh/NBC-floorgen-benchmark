@@ -1,0 +1,113 @@
+============================================================================
+NBC FLOOR PLAN BENCHMARK — VIOLATION DETECTION REPORT
+============================================================================
+Run tag     : paper_s0_baseline_or_claude_haiku (re-scored)
+Mode        : violation_detection
+Timestamp   : 2026-05-23T09:42:59.483883
+Sample size : 300
+Difficulty  : paper
+Legal plans : 150
+Illegal plans: 150
+Total mutations: 587
+LLMs        : or_claude_haiku
+Gated rules : SF-COVERAGE, SF-FAR, VL-RATIO
+
+PRIMARY — MUTATION-ONLY SCORING (Route 1 + 2)
+  Rules excluded from scoring: SF-COVERAGE, SF-FAR, VL-RATIO.  These rules fire natively on legal source plans due to missing per-room window area and plot-area metadata in ResPlan, so including them biases FPR upward without reflecting real detection quality.
+
+────────────────────────────────────────────────────────────────────────────
+MUTATION-ONLY METRICS (primary)
+────────────────────────────────────────────────────────────────────────────
+Metric                             or_claude_haiku
+────────────────────────────────────────────────────────────────────────────
+Binary Accuracy                          58.33% 
+Precision                                54.58% 
+Recall (TPR)                             99.33% 
+Specificity (TNR)                        17.33% 
+False Positive Rate                      82.67% 
+F1 Score                                 70.45% 
+
+  Confusion matrices:
+    or_claude_haiku  TP= 149  FP= 124  FN=   1  TN=  26
+
+  Per-mutation:
+  Metric                           or_claude_haiku
+  Mutation Detection Rate                89.66% 
+  Total Mutations Injected                  387 
+  Total Mutations Detected                  347 
+  Total False Positives                     466 
+
+  By difficulty:
+    SUBTLE:
+      Binary Recall                        98.00% 
+      Mutation Detection                   85.95% 
+    MEDIUM:
+      Binary Recall                       100.00% 
+      Mutation Detection                   88.15% 
+    OBVIOUS:
+      Binary Recall                       100.00% 
+      Mutation Detection                   94.66% 
+
+  By category (mutation detection rate):
+    room_dimensions                      88.24% 
+    ventilation_light                    65.31% 
+    fire_safety_egress                   98.21% 
+
+────────────────────────────────────────────────────────────────────────────
+STRICT PER-VIOLATION METRICS (exact rule + target)
+────────────────────────────────────────────────────────────────────────────
+Metric                             or_claude_haiku
+Precision                                58.82% 
+Recall                                   85.37% 
+F1 Score                                 69.65% 
+Plans matched exactly                    19.33% 
+Injected violations detected             87.86% 
+Entries marked compliant (ignored)         1206 
+Diagnostic: value-checked acc.*          98.33% 
+  * Plan accuracy if code compared the model's cited value and threshold.
+    It corrects model mistakes; do not report it as model accuracy.
+
+SUPPLEMENTARY — LEGACY SCORING (all rules)
+  Shown for comparison; treats every NBC rule equally including the gated ones. Legal-plan FPR is usually inflated because gated rules fire on ~every legal plan.
+
+────────────────────────────────────────────────────────────────────────────
+LEGACY METRICS (all rules)
+────────────────────────────────────────────────────────────────────────────
+Metric                             or_claude_haiku
+────────────────────────────────────────────────────────────────────────────
+Binary Accuracy                          50.00% 
+Precision                                50.00% 
+Recall (TPR)                            100.00% 
+Specificity (TNR)                         0.00% 
+False Positive Rate                     100.00% 
+F1 Score                                 66.67% 
+
+  Confusion matrices:
+    or_claude_haiku  TP= 150  FP= 150  FN=   0  TN=   0
+
+  Per-mutation:
+  Metric                           or_claude_haiku
+  Mutation Detection Rate                89.61% 
+  Total Mutations Injected                  587 
+  Total Mutations Detected                  526 
+  Total False Positives                     486 
+
+  By difficulty:
+    SUBTLE:
+      Binary Recall                       100.00% 
+      Mutation Detection                   84.18% 
+    MEDIUM:
+      Binary Recall                       100.00% 
+      Mutation Detection                   88.78% 
+    OBVIOUS:
+      Binary Recall                       100.00% 
+      Mutation Detection                   95.12% 
+
+  By category (mutation detection rate):
+    room_dimensions                      88.24% 
+    ventilation_light                    69.37% 
+    fire_safety_egress                   98.21% 
+
+============================================================================
+END OF REPORT
+============================================================================

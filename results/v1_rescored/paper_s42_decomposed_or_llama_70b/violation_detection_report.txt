@@ -1,0 +1,113 @@
+============================================================================
+NBC FLOOR PLAN BENCHMARK — VIOLATION DETECTION REPORT
+============================================================================
+Run tag     : paper_s42_decomposed_or_llama_70b (re-scored)
+Mode        : violation_detection
+Timestamp   : 2026-05-22T16:32:59.477281
+Sample size : 300
+Difficulty  : paper
+Legal plans : 150
+Illegal plans: 150
+Total mutations: 571
+LLMs        : or_llama_70b
+Gated rules : SF-COVERAGE, SF-FAR, VL-RATIO
+
+PRIMARY — MUTATION-ONLY SCORING (Route 1 + 2)
+  Rules excluded from scoring: SF-COVERAGE, SF-FAR, VL-RATIO.  These rules fire natively on legal source plans due to missing per-room window area and plot-area metadata in ResPlan, so including them biases FPR upward without reflecting real detection quality.
+
+────────────────────────────────────────────────────────────────────────────
+MUTATION-ONLY METRICS (primary)
+────────────────────────────────────────────────────────────────────────────
+Metric                              or_llama_70b
+────────────────────────────────────────────────────────────────────────────
+Binary Accuracy                          59.00% 
+Precision                                54.95% 
+Recall (TPR)                            100.00% 
+Specificity (TNR)                        18.00% 
+False Positive Rate                      82.00% 
+F1 Score                                 70.92% 
+
+  Confusion matrices:
+    or_llama_70b  TP= 150  FP= 123  FN=   0  TN=  27
+
+  Per-mutation:
+  Metric                            or_llama_70b
+  Mutation Detection Rate                95.71% 
+  Total Mutations Injected                  373 
+  Total Mutations Detected                  357 
+  Total False Positives                     705 
+
+  By difficulty:
+    SUBTLE:
+      Binary Recall                       100.00% 
+      Mutation Detection                   96.88% 
+    MEDIUM:
+      Binary Recall                       100.00% 
+      Mutation Detection                   98.28% 
+    OBVIOUS:
+      Binary Recall                       100.00% 
+      Mutation Detection                   92.25% 
+
+  By category (mutation detection rate):
+    room_dimensions                      90.48% 
+    ventilation_light                   100.00% 
+    fire_safety_egress                  100.00% 
+
+────────────────────────────────────────────────────────────────────────────
+STRICT PER-VIOLATION METRICS (exact rule + target)
+────────────────────────────────────────────────────────────────────────────
+Metric                              or_llama_70b
+Precision                                46.49% 
+Recall                                   84.46% 
+F1 Score                                 59.97% 
+Plans matched exactly                    16.67% 
+Injected violations detected             92.23% 
+Entries marked compliant (ignored)         2474 
+Diagnostic: value-checked acc.*          94.00% 
+  * Plan accuracy if code compared the model's cited value and threshold.
+    It corrects model mistakes; do not report it as model accuracy.
+
+SUPPLEMENTARY — LEGACY SCORING (all rules)
+  Shown for comparison; treats every NBC rule equally including the gated ones. Legal-plan FPR is usually inflated because gated rules fire on ~every legal plan.
+
+────────────────────────────────────────────────────────────────────────────
+LEGACY METRICS (all rules)
+────────────────────────────────────────────────────────────────────────────
+Metric                              or_llama_70b
+────────────────────────────────────────────────────────────────────────────
+Binary Accuracy                          50.00% 
+Precision                                50.00% 
+Recall (TPR)                            100.00% 
+Specificity (TNR)                         0.00% 
+False Positive Rate                     100.00% 
+F1 Score                                 66.67% 
+
+  Confusion matrices:
+    or_llama_70b  TP= 150  FP= 150  FN=   0  TN=   0
+
+  Per-mutation:
+  Metric                            or_llama_70b
+  Mutation Detection Rate                95.80% 
+  Total Mutations Injected                  571 
+  Total Mutations Detected                  547 
+  Total False Positives                     847 
+
+  By difficulty:
+    SUBTLE:
+      Binary Recall                       100.00% 
+      Mutation Detection                   93.94% 
+    MEDIUM:
+      Binary Recall                       100.00% 
+      Mutation Detection                   98.85% 
+    OBVIOUS:
+      Binary Recall                       100.00% 
+      Mutation Detection                   94.97% 
+
+  By category (mutation detection rate):
+    room_dimensions                      90.48% 
+    ventilation_light                    99.22% 
+    fire_safety_egress                  100.00% 
+
+============================================================================
+END OF REPORT
+============================================================================

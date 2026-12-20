@@ -47,6 +47,49 @@ from collections import defaultdict
 DEFAULT_GATED_RULES: Set[str] = frozenset({"VL-RATIO", "SF-COVERAGE", "SF-FAR"})
 
 
+# Scored rules by source, checked against NBC 2016 Volume 1.
+#   nbc    - the engine cites an NBC clause. Some checks are approximations:
+#            VL-BATH-WINDOW counts windows per plan, VL-BATH-WINDOW-AREA uses
+#            the plan-view window area, and RD-WIDTH asks 2.4 m of the living
+#            room and largest bedroom (Part 3, 12.2.2 asks it only of a
+#            one-room home).
+#   door   - 0.9 m interior doors. Part 3, 13.5 Table 8(i)(c) requires this only
+#            in housing by public bodies or private developers, for the entrance,
+#            rooms, kitchen and one toilet. The engine applies it to every door.
+#   design - no clause for these plans. (Annexes C and E set a 0.9 m balcony
+#            width, but only for low-income housing.)
+RULE_GROUPS: Dict[str, frozenset] = {
+    "nbc": frozenset({
+        "RD-AREA", "RD-WIDTH", "RD-HABITABLE", "VL-BATH-WINDOW",
+        "VL-BATH-WINDOW-AREA", "FS-FRONTDOOR", "FS-FDWIDTH", "FS-STAIRWIDTH",
+        "FS-STAIRWIDTH-HIGHRISE",
+    }),
+    "door": frozenset({"FS-DOORWIDTH"}),
+    "design": frozenset({"RD-RATIO", "RD-BALCONY", "SF-FOOTPRINT-CONSISTENCY"}),
+}
+
+
+def score_rule_group(
+    dataset_entry: dict,
+    llm_response: Dict[str, Any],
+    ground_truth_checks: List[dict],
+    rules: Iterable[str],
+) -> Dict[str, Any]:
+    """Score one plan on `rules` only.
+
+    The plan counts as illegal iff it breaks one of `rules`, so a plan whose
+    only violations are outside the group becomes a legal plan here. Read the
+    `mutation_only_*` and `strict_*` fields; the all-rules fields do not apply.
+    """
+    rules = frozenset(rules)
+    known = DEFAULT_GATED_RULES.union(*RULE_GROUPS.values())
+    broken = any(c.get("rule_id") in rules and not c.get("compliant", True)
+                 for c in ground_truth_checks)
+    return score_violation_detection(
+        {**dataset_entry, "is_illegal": broken}, llm_response, ground_truth_checks,
+        gated_rules=known - rules)
+
+
 def _resolve_gated(gated_rules: Optional[Iterable[str]]) -> Set[str]:
     """Normalise a gated-rule input (None | iterable[str]) to a set of uppercase IDs."""
     if gated_rules is None:
@@ -547,11 +590,49 @@ def score_plan(
 # Aggregate scoring across plans
 # ─────────────────────────────────────────────────────────────────────
 
+# Rules checked once per plan. Their target string carries no information,
+# so strict matching ignores it.
+_PLAN_LEVEL_RULES = frozenset({
+    "RD-HABITABLE", "VL-BATH-WINDOW", "VL-BATH-WINDOW-AREA", "FS-FRONTDOOR",
+    "SF-COVERAGE", "SF-FAR", "SF-FOOTPRINT-CONSISTENCY",
+})
+# Rules with a maximum; every other rule has a minimum.
+_UPPER_BOUND_RULES = frozenset({"RD-RATIO", "SF-COVERAGE", "SF-FAR"})
+
+
+def _is_self_negated(entry: dict) -> bool:
+    """True iff the entry explicitly says the check passes.
+
+    Models often list every check they made in `violations_found` and mark
+    the passing ones `"compliant": true`. Those are not accusations. A
+    missing field still counts as a violation: being in the list is the claim.
+    """
+    flag = entry.get("compliant")
+    return flag is True or (isinstance(flag, str) and flag.strip().lower() == "true")
+
+
+def _strict_key(rule_id: str, norm_target: str) -> Tuple[str, str]:
+    rule = (rule_id or "").upper()
+    return rule, ("*" if rule in _PLAN_LEVEL_RULES else norm_target)
+
+
+def _value_contradicts_claim(rule_id: str, entry: dict) -> bool:
+    """True iff the value and threshold the model cites satisfy the rule."""
+    try:
+        value, threshold = float(entry["value"]), float(entry["threshold"])
+    except (KeyError, TypeError, ValueError):
+        return False
+    if rule_id.upper() in _UPPER_BOUND_RULES:
+        return value <= threshold
+    return value >= threshold
+
+
 def score_violation_detection(
     dataset_entry: dict,
     llm_response: Dict[str, Any],
     ground_truth_checks: List[dict],
     gated_rules: Optional[Iterable[str]] = None,
+    count_self_negated: bool = False,
 ) -> Dict[str, Any]:
     """
     Score an LLM's ability to detect illegal plans.
@@ -573,6 +654,9 @@ def score_violation_detection(
                      legacy fields (all rules) and new `gated_*` /
                      `mutation_only_*` fields that exclude these rules
                      from binary classification and false-positive counts.
+        count_self_negated: True restores the original v1 behaviour, which
+                     counted entries marked `compliant: true` as violations.
+                     Only for reproducing the originally published numbers.
 
     Returns scoring dict with binary detection + per-violation granularity.
     """
@@ -580,6 +664,21 @@ def score_violation_detection(
     mutations = dataset_entry.get("mutations_applied", [])
     parsed = llm_response.get("parsed")
     gated = _resolve_gated(gated_rules)
+
+    # Strict ground truth: exact (rule, target) pairs on in-scope rules.
+    strict_gt = {
+        _strict_key(gt.get("rule_id", ""), _normalise_target(gt.get("target", "")))
+        for gt in ground_truth_checks
+        if not gt.get("compliant", True)
+        and (gt.get("rule_id", "") or "").upper() not in gated
+    }
+    strict_mutations = [
+        key for key in (
+            _strict_key(m.get("rule_id", ""), _normalise_target(m.get("target", "")))
+            for m in mutations
+        )
+        if key in strict_gt
+    ]
 
     if parsed is None:
         return {
@@ -608,6 +707,15 @@ def score_violation_detection(
             ),
             "mutation_only_false_positives": 0,
             "mutation_only_n_violations_found_by_llm": 0,
+            "difficulty": dataset_entry.get("difficulty"),
+            "self_negated_entries": 0,
+            "strict_true_positives": 0,
+            "strict_flags": 0,
+            "strict_gt_violations": len(strict_gt),
+            "strict_exact_match": False,
+            "strict_mutations_injected": len(strict_mutations),
+            "strict_mutations_detected": 0,
+            "value_checked_says_illegal": None,
         }
 
     # Did the LLM flag it as non-compliant overall?
@@ -617,10 +725,15 @@ def score_violation_detection(
     binary_correct = (llm_says_illegal == is_illegal)
 
     # Collect all violations reported by the LLM
-    llm_violations = parsed.get("violations_found", [])
+    llm_violations = parsed.get("violations_found", []) or []
     # Also check the "checks" field (combined prompt format)
     if not llm_violations and "checks" in parsed:
         llm_violations = [c for c in parsed["checks"] if not c.get("compliant", True)]
+
+    # Drop entries the model itself marks as passing.
+    n_self_negated = sum(1 for v in llm_violations if _is_self_negated(v))
+    if not count_self_negated:
+        llm_violations = [v for v in llm_violations if not _is_self_negated(v)]
 
     n_llm_violations = len(llm_violations)
 
@@ -781,6 +894,17 @@ def score_violation_detection(
         )
     )
 
+    # Strict scoring: exact (rule, target) pairs, duplicates counted once.
+    strict_flags = {_strict_key(r, t) for r, t, _v in non_gated_llm_violations}
+    strict_tp = len(strict_flags & strict_gt)
+
+    # Diagnostic only: would the plan still be flagged if code, not the model,
+    # compared the cited value with the cited threshold? This corrects model
+    # mistakes, so it must not be reported as the model's own accuracy.
+    value_checked_says_illegal = any(
+        not _value_contradicts_claim(r, v) for r, _t, v in non_gated_llm_violations
+    )
+
     return {
         "parse_success": True,
         "is_illegal": is_illegal,
@@ -804,6 +928,15 @@ def score_violation_detection(
         ),
         "mutation_only_false_positives": mutation_only_fp,
         "mutation_only_n_violations_found_by_llm": mutation_only_n_llm_violations,
+        "self_negated_entries": n_self_negated,
+        # ── Strict per-violation scoring (in-scope rules) ──────────
+        "strict_true_positives": strict_tp,
+        "strict_flags": len(strict_flags),
+        "strict_gt_violations": len(strict_gt),
+        "strict_exact_match": strict_flags == strict_gt,
+        "strict_mutations_injected": len(strict_mutations),
+        "strict_mutations_detected": sum(1 for k in strict_mutations if k in strict_flags),
+        "value_checked_says_illegal": value_checked_says_illegal,
     }
 
 
@@ -824,11 +957,15 @@ def aggregate_violation_detection(scores: List[dict]) -> Dict[str, Any]:
     if n == 0:
         return {"n_plans": 0}
 
-    # Binary classification
-    tp = sum(1 for s in scores if s["is_illegal"] and s.get("llm_says_illegal"))
-    tn = sum(1 for s in scores if not s["is_illegal"] and not s.get("llm_says_illegal"))
-    fp = sum(1 for s in scores if not s["is_illegal"] and s.get("llm_says_illegal"))
-    fn = sum(1 for s in scores if s["is_illegal"] and not s.get("llm_says_illegal"))
+    # Binary classification. An unparsed response has verdict None and is an
+    # error on either class; it must never count as a correct "legal" verdict.
+    def _confusion(key):
+        tp = sum(1 for s in scores if s["is_illegal"] and s.get(key))
+        tn = sum(1 for s in scores if not s["is_illegal"] and s.get(key) is False)
+        n_illegal = sum(1 for s in scores if s["is_illegal"])
+        return tp, tn, (n - n_illegal) - tn, n_illegal - tp
+
+    tp, tn, fp, fn = _confusion("llm_says_illegal")
 
     accuracy = (tp + tn) / n if n > 0 else 0.0
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
@@ -883,10 +1020,7 @@ def aggregate_violation_detection(scores: List[dict]) -> Dict[str, Any]:
     # ─────────────────────────────────────────────────────────────────
     # Mutation-only / gated aggregation (Route 1 + 2)
     # ─────────────────────────────────────────────────────────────────
-    mo_tp = sum(1 for s in scores if s["is_illegal"] and s.get("mutation_only_llm_says_illegal"))
-    mo_tn = sum(1 for s in scores if not s["is_illegal"] and not s.get("mutation_only_llm_says_illegal"))
-    mo_fp = sum(1 for s in scores if not s["is_illegal"] and s.get("mutation_only_llm_says_illegal"))
-    mo_fn = sum(1 for s in scores if s["is_illegal"] and not s.get("mutation_only_llm_says_illegal"))
+    mo_tp, mo_tn, mo_fp, mo_fn = _confusion("mutation_only_llm_says_illegal")
     mo_accuracy = (mo_tp + mo_tn) / n if n > 0 else 0.0
     mo_precision = mo_tp / (mo_tp + mo_fp) if (mo_tp + mo_fp) > 0 else 0.0
     mo_recall = mo_tp / (mo_tp + mo_fn) if (mo_tp + mo_fn) > 0 else 0.0
@@ -943,9 +1077,36 @@ def aggregate_violation_detection(scores: List[dict]) -> Dict[str, Any]:
         for cat, v in mo_by_category.items()
     }
 
+    # Strict per-violation metrics (exact rule + target, in-scope rules)
+    def _total(key):
+        return sum(s.get(key, 0) or 0 for s in scores)
+
+    def _ratio(a, b):
+        return round(a / b, 4) if b else 0.0
+
+    st_tp, st_flags, st_gt = (
+        _total("strict_true_positives"), _total("strict_flags"),
+        _total("strict_gt_violations"),
+    )
+    vc_tp, vc_tn, _, _ = _confusion("value_checked_says_illegal")
+    strict = {
+        "precision": _ratio(st_tp, st_flags),
+        "recall": _ratio(st_tp, st_gt),
+        "f1_score": _ratio(2 * st_tp, st_flags + st_gt),
+        "exact_match_rate": _ratio(_total("strict_exact_match"), n),
+        "mutation_detection_rate": _ratio(
+            _total("strict_mutations_detected"), _total("strict_mutations_injected")),
+        "true_positives": st_tp,
+        "flags": st_flags,
+        "gt_violations": st_gt,
+        "self_negated_entries": _total("self_negated_entries"),
+        "diagnostic_value_checked_accuracy": _ratio(vc_tp + vc_tn, n),
+    }
+
     return {
         "n_plans": n,
         "parse_success_rate": round(parse_success_rate, 4),
+        "strict": strict,
         # ── Legacy (all rules) ────────────────────────────────────
         "binary_accuracy": round(accuracy, 4),
         "true_positive_rate_recall": round(recall, 4),
